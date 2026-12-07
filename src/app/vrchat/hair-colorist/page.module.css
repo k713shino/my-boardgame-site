@@ -35,6 +35,7 @@
 .flowCard strong { display: block; margin-top: 15px; font-size: 17px; font-weight: 900; }
 .flowCard p { margin-top: 6px; font-size: 11px; line-height: 1.7; }
 .white { background: white; }.pink { background: var(--pink); color: white; }.black { background: var(--ink); color: var(--yellow); }.purple { background: var(--purple); }.blue { background: var(--blue); }
+.page .flowCard.purple, .page .flowCard.blue { color: var(--ink); text-decoration: none; }
 .manual { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 28px; }
 .toc { position: sticky; top: 24px; align-self: start; color: var(--fg-body); }
 .toc > p { font-size: 11px; letter-spacing: .1em; font-weight: 800; padding-bottom: 14px; border-bottom: 2px solid var(--pink); }
@@ -84,3 +85,32 @@
 .videoPending img { display: block; width: 100%; height: auto; }
 .videoPending > span { position: absolute; top: 10px; left: 10px; background: var(--yellow); color: var(--ink); padding: 3px 8px; border-radius: 6px; }
 .videoPending p { position: absolute; right: 8px; bottom: 8px; margin: 0; background: var(--ink); color: white; padding: 4px 10px; border-radius: 20px; font-size: 10px; }
+
+/* 説明書の章構成と、操作画面に対応する案内。 */
+.tocGroup { display: block; font-size: 12px; font-weight: 850; margin-top: 20px; }
+.toc ol ol { margin-top: 5px; }
+.toc a { font-size: 12px; }
+.section p, .section li, .specs { font-size: 14px; }
+.shot figcaption span { display: block; margin-top: 4px; text-decoration: underline; text-underline-offset: 3px; }
+.checkpoint { border: 1px solid #bedacb; border-left: 4px solid #2f7350; background: #f0f9f3; padding: 15px 17px; border-radius: 0 10px 10px 0; margin: 22px 0; }
+.checkpoint > strong { color: #24583d; font-size: 12px; }
+.checkpoint p { margin-top: 6px; }
+.checkpoint a, .inlineHelp a { color: #a50f4c; text-decoration: underline; text-underline-offset: 3px; }
+.section .inlineHelp { margin-top: 22px; font-size: 13px; }
+.screenGuide { margin-top: 20px; }
+.screenGuide > a { display: block; position: relative; border-radius: 10px; overflow: hidden; }
+.screenGuide img { width: 100%; height: auto; }
+.screenGuide figcaption { font-size: 11px; color: #585861; line-height: 1.8; margin-top: 8px; }
+.screenGuide a > span { position: absolute; display: grid; place-items: center; width: 25px; height: 25px; border-radius: 50%; border: 2px solid var(--ink); background: var(--yellow); color: var(--ink); box-shadow: 0 0 0 3px white; font-size: 12px; font-weight: 900; }
+.pinControls { left: 6%; top: 13%; }
+.pinTutorial { left: 6%; top: 29%; }
+.pinPreview { left: 65%; top: 28%; }
+.screenLegend { margin-top: 18px; }
+.screenLegend > div { padding: 13px 0; border-bottom: 1px solid #e5e5e5; }
+.screenLegend dt { font-size: 14px; font-weight: 800; }
+.screenLegend dt span { display: inline-grid; place-items: center; width: 23px; height: 23px; border-radius: 50%; background: var(--yellow); margin-right: 5px; font-size: 12px; }
+.screenLegend dd { font-size: 13px; line-height: 1.9; margin-top: 7px; }
+@media (max-width: 700px) {
+  .toc > ol { display: block; }
+  .toc ol ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 12px; }
+}
