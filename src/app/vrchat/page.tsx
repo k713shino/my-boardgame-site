@@ -72,6 +72,14 @@ const PHOTOS = [
 
 const TOOLS = [
   {
+    href: "/vrchat/hair-colorist",
+    label: "カラリスト",
+    labelJa: "Hair Colorist — Unity エディタ拡張",
+    desc: "3D の髪を見ながら、その場でカラーリング。グラデーション・ハーフ・メッシュから、光って流れる髪まで、Unity の中で仕上げられます。",
+    icon: "🎨",
+    status: "β版",
+  },
+  {
     href: "/vrchat/vrc-memory-album",
     label: "VRC Memory Album",
     labelJa: "思い出アルバム",
