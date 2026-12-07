@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import styles from "./page.module.css";
+import { GuideToc } from "./GuideToc";
 import { hairColoristTutorials } from "@/data/hairColoristTutorials";
 
 const TITLE = "カラリスト | Hair Colorist 説明書";
@@ -13,9 +14,9 @@ export const metadata: Metadata = {
   alternates: { canonical: "/vrchat/hair-colorist" },
   openGraph: {
     title: TITLE, description: DESCRIPTION, url: "/vrchat/hair-colorist",
-    images: [{ url: "/images/vrchat/hair-colorist/glow.png", width: 1240, height: 1000, alt: "カラリストでハーフカラーと発光を設定した髪" }],
+    images: [{ url: "/images/vrchat/hair-colorist/ogp-yellow.png", width: 1448, height: 2048, alt: "黄色い背景にカラリストのロゴと髪色の作例を並べた紹介画像" }],
   },
-  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: ["/images/vrchat/hair-colorist/glow.png"] },
+  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION, images: ["/images/vrchat/hair-colorist/ogp-yellow.png"] },
 };
 
 const TOC = [
@@ -24,11 +25,11 @@ const TOC = [
   { title: "困ったとき・その他", links: [["faq", "確認する順番・よくある質問"], ["updates", "バージョンについて"], ["contact", "利用条件・お問い合わせ"]] },
 ];
 const FLOW = [
-  { id: "hair", no: "01", title: "髪を選ぶ", text: "前髪も、横髪も、まとめて。", color: "white" },
-  { id: "color", no: "02", title: "色を決める・重ねる", text: "お手本・1色・配色提案から。", color: "pink" },
-  { id: "glow", no: "03", title: "光る・動く", text: "毛束が光る。毛先へ流れる。", color: "black" },
-  { id: "ears", no: "04", title: "ケモ耳・しっぽ", text: "髪とおそろいの色に。", color: "purple" },
-  { id: "export", no: "05", title: "書き出す", text: "PNG とマテリアルの複製。", color: "blue" },
+  { id: "hair", no: "01", title: "髪を選ぶ", text: "前髪も、横髪も、まとめて。", color: "tone1" },
+  { id: "color", no: "02", title: "色を決める・重ねる", text: "お手本・1色・配色提案から。", color: "tone2" },
+  { id: "glow", no: "03", title: "光る・動く", text: "毛束が光る。毛先へ流れる。", color: "tone3" },
+  { id: "ears", no: "04", title: "ケモ耳・しっぽ", text: "髪とおそろいの色に。", color: "tone4" },
+  { id: "export", no: "05", title: "書き出す", text: "PNG とマテリアルの複製。", color: "tone5" },
 ];
 
 function Section({ id, label, title, children }: { id: string; label: string; title: string; children: ReactNode }) {
@@ -51,6 +52,8 @@ function Shot({ name, alt, caption }: { name: string; alt: string; caption: stri
 
 export default function HairColoristPage() {
   return <article className={styles.page}>
+    <GuideToc groups={TOC} />
+    <div className={styles.pageContent}>
     <div className={styles.breadcrumb}><Link href="/vrchat">VRChat</Link><span aria-hidden="true">/</span><span>カラリスト 説明書</span></div>
     <header className={styles.hero}>
       <div className={styles.heroTop}><span className={styles.brand}>ShinoTools</span><span>Unity エディタ拡張 for VRChat アバター</span></div>
@@ -88,7 +91,7 @@ export default function HairColoristPage() {
     </section>
 
     <div className={styles.manual}>
-      <nav className={styles.toc} aria-label="カラリスト説明書の目次"><p>CONTENTS <span>目次</span></p><ol>{TOC.map(group => <li key={group.title}><span className={styles.tocGroup}>{group.title}</span><ol>{group.links.map(([id, label]) => <li key={id}><a href={`#${id}`}>{label}</a></li>)}</ol></li>)}</ol></nav>
+
       <div className={styles.body}>
         <Section id="start" label="BEFORE YOU START" title="はじめに">
           <p>カラリストは、シーン上の3Dの髪を見ながら、髪のテクスチャを染められる Unity エディタ拡張です。元の陰影を活かして、単色からグラデーション、ハーフカラーまで作れます。</p>
@@ -199,5 +202,6 @@ export default function HairColoristPage() {
       </div>
     </div>
     <footer className={styles.pageFooter}><span>ShinoTools</span><p>あなたの「好きな色」を、いつもの Unity で。</p><Link href="/vrchat">← VRChat ページへ</Link></footer>
+    </div>
   </article>;
 }
