@@ -6,6 +6,7 @@ import styles from "./page.module.css";
 import { GuideToc } from "./GuideToc";
 import { hairColoristTutorials } from "@/data/hairColoristTutorials";
 
+const VERSION = "v0.8.1 β";
 const TITLE = "カラリスト | Hair Colorist 説明書";
 const DESCRIPTION = "髪の色を、3Dで見ながら染める。Unity エディタ拡張「カラリスト」の導入・配色・グラデーション・発光・書き出しの使い方。";
 export const metadata: Metadata = {
@@ -21,8 +22,8 @@ export const metadata: Metadata = {
 
 const TOC = [
   { title: "はじめる前に", links: [["start", "動作環境"], ["install", "導入・開き方"], ["screen", "画面の見方"]] },
-  { title: "色を作る", links: [["tutorial-start", "チュートリアルの始め方"], ["tutorials", "4つの動画"], ["hair", "① 髪を選ぶ"], ["color", "② 色を決める・重ねる"], ["glow", "③ 光る・動く"], ["ears", "④ ケモ耳・しっぽ"], ["export", "⑤ 書き出す"]] },
-  { title: "困ったとき・その他", links: [["faq", "確認する順番・よくある質問"], ["updates", "バージョンについて"], ["contact", "利用条件・お問い合わせ"]] },
+  { title: "色を作る", links: [["tutorial-start", "チュートリアルの始め方"], ["tutorials", "4つの動画"], ["hair", "① 髪を選ぶ"], ["color", "② 色を決める・重ねる"], ["glow", "③ 光る・動く"], ["ears", "④ ケモ耳・しっぽ"], ["export", "⑤ 書き出す"], ["resume-edit", "書き出した髪を続きから編集"]] },
+  { title: "困ったとき・その他", links: [["faq", "確認する順番・よくある質問"], ["updates", "バージョン・更新履歴"], ["contact", "利用条件・お問い合わせ"]] },
 ];
 const FLOW = [
   { id: "hair", no: "01", title: "髪を選ぶ", text: "前髪も、横髪も、まとめて。", color: "tone1" },
@@ -57,7 +58,7 @@ export default function HairColoristPage() {
     <div className={styles.breadcrumb}><Link href="/vrchat">VRChat</Link><span aria-hidden="true">/</span><span>カラリスト 説明書</span></div>
     <header className={styles.hero}>
       <div className={styles.heroTop}><span className={styles.brand}>ShinoTools</span><span>Unity エディタ拡張 for VRChat アバター</span></div>
-      <p className={styles.edition}>USER GUIDE <span>v0.8.0 β</span></p>
+      <p className={styles.edition}>USER GUIDE <span>{VERSION}</span></p>
       <h1>カラリスト<span>Hair Colorist</span></h1>
       <p className={styles.tagline}>髪の色を、<br /><mark>3Dで見ながら</mark>染める。</p>
       <p className={styles.heroLead}>黒髪から、光って流れる髪まで。<br />いつもの Unity の中で、その場でカラーリング。</p>
@@ -155,7 +156,7 @@ export default function HairColoristPage() {
           <p>lilToon の発光を使って、髪に最大2つの効果を追加できます。シーンで動きを確かめながら調整します。</p>
           <ul className={styles.featureList}><li><strong>光る</strong><span>選んだ毛束を光らせます。点滅も設定できます。</span></li><li><strong>色が変わる</strong><span>時間とともに、色が移り変わります。</span></li><li><strong>毛先へ流れる</strong><span>根元から毛先へ、色が流れます。</span></li></ul>
           <Shot name="glow" alt="ハーフカラーに発光を重ね、毛先が明るく光った髪" caption="発光の作例（静止画）。動きは Unity のシーン上で確認できます。" />
-          <Note><strong>lilToon 専用の機能です。</strong>効果を残して書き出すには、⑤ 書き出しの「マテリアルを複製して差し替える」をオンにしてください。PNG だけでは動きは保存されません。</Note>
+          <Note><strong>lilToon 専用の機能です。</strong>効果を残して書き出すには、⑤ 書き出しの「マテリアルを複製して差し替える」をオンにしてください。VRChat で光や動きを表示するには、PNG に加えてマテリアルの設定も必要です。</Note>
         </Section>
         <Section id="ears" label="STEP 04 / ④ ケモ耳" title="耳も、しっぽも、おそろいに。">
           <Steps items={[
@@ -170,6 +171,15 @@ export default function HairColoristPage() {
             <>「書き出す」を押します。ケモ耳・しっぽや発光の設定も一緒に書き出します。</>,
             <>元テクスチャと同じフォルダに、元画像と同じ解像度の <code>元の名前_HairColor.png</code> が保存されます。複製したマテリアルで見た目を確認してください。</>,
           ]} /><Checkpoint>Project ウィンドウに新しい PNG があり、複製したマテリアルが髪に割り当てられていることを確認します。発光を使った場合は、書き出し後も光と動きが残っているか確かめてください。</Checkpoint><Note>元のテクスチャとマテリアルはそのまま残ります。マテリアルの差し替えは <code>Ctrl + Z</code> で戻せます。</Note>
+          <h3 id="resume-edit">書き出した髪を、続きから編集する（v0.8.1〜）</h3>
+          <p>v0.8.1 から、書き出した PNG に元のテクスチャ・元のマテリアル・書き出し時の設定を記録します。色、重ねたレイヤー、選んだ毛束、光る・動く、ケモ耳の設定が対象です。</p>
+          <Steps items={[
+            <>v0.8.1 以降で書き出した髪を、もう一度カラリストで選びます。</>,
+            <>記録した元のテクスチャと設定から、書き出し時の状態を作り直してプレビューします。そのまま色やレイヤーの続きを編集できます。</>,
+            <>編集が終わったら、もう一度「書き出す」を押します。毎回、元のテクスチャから作るので、書き出しを繰り返すことによる色や陰影の劣化を防げます。</>,
+          ]} />
+          <p>複製したマテリアルにも元のマテリアルを記録するため、あとから「すべて初期状態に戻す」でマテリアルまで戻せます。2回目以降も、マテリアル名に <code>_HairColor</code> が重なって増えることはありません。</p>
+          <Note><strong>v0.8.0 以前に書き出した髪について</strong><p>復元用の記録がないため、以前の設定を完全には戻せません。v0.8.1 では今の見た目を保ったまま編集を始め、画面にお知らせを表示します。v0.8.1 で一度書き出し直せば、次回からはその時点の状態を引き継いで編集できます。</p></Note>
         </Section>
         <Section id="faq" label="HELP" title="困ったときは。">
           <h3>まずは、この順番で確認</h3>
@@ -182,13 +192,24 @@ export default function HairColoristPage() {
           <h3>症状別の案内</h3>
           {[
             ["片側だけ染めたのに、反対側も変わる", "左右の毛束が同じテクスチャ上の位置（UV）を共有していると、別々の色にはできません。共有している毛束は一緒に変わります。"],
-            ["元の色・設定に戻したい", "ベースの色は「元の色に戻す」で戻せます。すべてやり直す場合は「すべて初期状態に戻す」を使ってください。配色提案は「適用前に戻す」で取り消せます。"],
-            ["書き出したら、光や動きがなくなった", "lilToon を使っているか確認し、「マテリアルを複製して差し替える」をオンにして書き出してください。発光と動きは、テクスチャではなくマテリアルに設定されます。"],
+            ["元の色・設定に戻したい", "ベースの色は「元の色に戻す」で戻せます。すべてやり直す場合は「すべて初期状態に戻す」を使ってください。v0.8.1 以降で記録を残して書き出した髪は、元のマテリアルまで戻せます。配色提案は「適用前に戻す」で取り消せます。"],
+            ["書き出した髪を選び直すと、毛先などの色が抜ける", "v0.8.0 以前では、書き出した画像を新しい元画像として読み直し、明るさごとに色を割り当て直していたため、部分的な色が失われる場合がありました。v0.8.1 に更新してください。旧版の書き出しには復元用の記録がないため、今の見た目を保ったまま編集を始めます。v0.8.1 で書き出し直すと、次回からは設定を引き継げます。"],
+            ["書き出したら、光や動きがなくなった", "lilToon を使っているか確認し、「マテリアルを複製して差し替える」をオンにして書き出してください。v0.8.1 では PNG に編集用の設定も記録しますが、発光と動きの表示にはマテリアルの設定が必要です。"],
             ["プレビューと書き出しの色が合わない", "画面に焼き込みに関するお知らせが出ていないか確認してください。UVアニメーションや AudioLink など、一部の設定はテクスチャに焼き込めずマテリアル側に残ります。Poiyomi のロック済みシェーダーは、ロックを解除してから試してください。"],
           ].map(([q, a]) => <details key={q} className={styles.detail}><summary>{q}</summary><div><p>{a}</p></div></details>)}
         </Section>
-        <Section id="updates" label="VERSION NOTES" title="バージョンについて">
-          <p>この説明書は、現在の Unity プロジェクトの <strong>v0.8.0 β</strong> の画面構成に合わせています。「重ねる」は「② 色」の中にあります。</p>
+        <Section id="updates" label="VERSION NOTES" title="バージョン・更新履歴">
+          <p>この説明書は、現在の Unity プロジェクトの <strong>{VERSION}</strong> に対応しています。「重ねる」は「② 色」の中にあります。</p>
+          <h3>v0.8.1：書き出した髪の再編集を修正</h3>
+          <p>書き出した髪を選び直すと毛先などの色が抜け、元の髪のように見えることがある不具合を修正しました。テスターの<strong>りうちゃちゃ様</strong>からのご指摘を受けた対応です。ご報告ありがとうございました。</p>
+          <ul className={styles.featureList}>
+            <li><strong>書き出し時の状態を記録</strong><span>PNG に元のテクスチャ・元のマテリアル・設定を保存。色・レイヤー・選んだ毛束・光る・動く・ケモ耳を引き継げます。</span></li>
+            <li><strong>選び直しても続きから編集</strong><span>書き出した画像を新たな元画像として変換し直す方法から、元のテクスチャと記録した設定で作り直す方法に変更しました。</span></li>
+            <li><strong>繰り返しの書き出しでも色・陰影を維持</strong><span>毎回、元のテクスチャを使うため、再変換を重ねることによる劣化を防ぎます。</span></li>
+            <li><strong>マテリアルの復元と名前を改善</strong><span>複製したマテリアルから元のマテリアルをたどり、初期状態に戻せます。再書き出し後も名前は「元の名前_HairColor」を基本とし、接尾辞が重複しません。</span></li>
+          </ul>
+          <details className={styles.detail}><summary>原因と開発時の動作確認</summary><div><p>従来は、書き出した画像を新しい元画像として読み込み、明るさごとに1色を割り当てる色の段階へ置き換えていました。このため、毛先だけ別の色にした髪などでは部分的な色が抜ける場合がありました。</p><p>修正後は、書き出したあとに設定を消して髪を選び直し、元のテクスチャ・設定・選んだ毛束・ケモ耳・マテリアルの差し替え記録が復元されることを確認しました。プレビューも書き出した画像とほぼ同じ見た目になることを確認しています。</p></div></details>
+          <p className={styles.inlineHelp}>旧版で書き出した髪の扱いと再編集の手順は、<a href="#resume-edit">「書き出した髪を、続きから編集する」</a>をご確認ください。</p>
           <p>旧版 v0.7.x の紹介画像・操作画面は6タブ構成です。旧版の「③ 重ねる」は現在の「② 色」にまとまり、以降のタブ番号が1つずつ前に移っています。</p>
           <details className={styles.detail}><summary>これまでの主な更新</summary><div><ul><li><strong>v0.7.1：</strong>2〜4色の配色提案、場所ごとの「決める / おまかせ」、適用後の色の再調整に対応。</li><li><strong>v0.7.0：</strong>タブ形式の操作画面と、光る・動く機能を追加。</li><li><strong>v0.6.0：</strong>ハーフカラー、配色提案、左右の耳の色合わせを追加。</li></ul></div></details>
         </Section>
