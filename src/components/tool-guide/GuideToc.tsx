@@ -6,7 +6,7 @@ import styles from "./GuideToc.module.css";
 type Group = { title: string; links: string[][] };
 type Position = { left: number; top: number; width: number };
 
-export function GuideToc({ groups }: { groups: Group[] }) {
+export function GuideToc({ groups, label = "説明書の目次" }: { groups: Group[]; label?: string }) {
   const slot = useRef<HTMLElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const [position, setPosition] = useState<Position | null>(null);
@@ -39,14 +39,14 @@ export function GuideToc({ groups }: { groups: Group[] }) {
 
 
   return <aside ref={slot} className={styles.slot}>
-    <nav className={styles.desktop} aria-label="カラリスト説明書の目次" style={position ? { position: "fixed", ...position, maxHeight: `calc(100dvh - ${position.top + 20}px)` } : undefined}>
+    <nav className={styles.desktop} aria-label={label} style={position ? { position: "fixed", ...position, maxHeight: `calc(100dvh - ${position.top + 20}px)` } : undefined}>
       <p className={styles.heading}>CONTENTS <span>目次</span></p>
       <TocLinks groups={groups} />
     </nav>
     <button type="button" className={styles.trigger} onClick={() => dialog.current?.showModal()} aria-haspopup="dialog" aria-controls="guide-toc-dialog">☰ 目次</button>
     <dialog id="guide-toc-dialog" ref={dialog} className={styles.dialog} aria-labelledby="guide-toc-title" onClick={event => { if (event.target === event.currentTarget) dialog.current?.close(); }}>
       <div className={styles.dialogHeader}><h2 id="guide-toc-title">目次</h2><button type="button" onClick={() => dialog.current?.close()} aria-label="目次を閉じる" autoFocus>閉じる ×</button></div>
-      <nav aria-label="カラリスト説明書の目次"><TocLinks groups={groups} onNavigate={() => dialog.current?.close()} /></nav>
+      <nav aria-label={label}><TocLinks groups={groups} onNavigate={() => dialog.current?.close()} /></nav>
     </dialog>
   </aside>;
 }

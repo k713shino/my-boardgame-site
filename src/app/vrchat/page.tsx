@@ -72,6 +72,14 @@ const PHOTOS = [
 
 const TOOLS = [
   {
+    href: "/vrchat/upload-checker",
+    label: "アップロード前チェック",
+    labelJa: "Upload Checker — Unity エディタ拡張",
+    desc: "VRChat アバターのサイズ・テクスチャメモリ・ランクを Unity で確認。テクスチャ軽量化や隠れメッシュの削除、処理後の見た目のプレビューもできます。",
+    icon: "🔎",
+    status: "Unity 拡張",
+  },
+  {
     href: "/vrchat/hair-colorist",
     label: "カラリスト",
     labelJa: "Hair Colorist — Unity エディタ拡張",

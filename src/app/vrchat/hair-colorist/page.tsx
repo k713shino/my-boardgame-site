@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import styles from "./page.module.css";
-import { GuideToc } from "./GuideToc";
+import styles from "@/components/tool-guide/ToolGuide.module.css";
+import { GuideToc } from "@/components/tool-guide/GuideToc";
 import { hairColoristTutorials } from "@/data/hairColoristTutorials";
 
 const VERSION = "v0.8.1 β";
@@ -53,7 +53,7 @@ function Shot({ name, alt, caption }: { name: string; alt: string; caption: stri
 
 export default function HairColoristPage() {
   return <article className={styles.page}>
-    <GuideToc groups={TOC} />
+    <GuideToc groups={TOC} label="カラリスト説明書の目次" />
     <div className={styles.pageContent}>
     <div className={styles.breadcrumb}><Link href="/vrchat">VRChat</Link><span aria-hidden="true">/</span><span>カラリスト 説明書</span></div>
     <header className={styles.hero}>

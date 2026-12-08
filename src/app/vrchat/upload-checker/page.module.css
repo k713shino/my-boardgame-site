@@ -1,0 +1,24 @@
+.uploadPage.uploadPage {
+  --text: #f3f9f6;
+  --muted: #c2d5cc;
+  --surface-0: #142925;
+  --surface-1: #1d3832;
+  --surface-2: #294b42;
+  --line: #486d60;
+  --accent: #9fd0b9;
+  --accent-strong: #3c6d58;
+  --hero-background: linear-gradient(145deg, #34594c, #244238 65%, #19352e);
+  --note-background: #25463c;
+  --button-border: #81baa6;
+}
+.uploadPage .heroTitle { font-size: clamp(34px, 5.4vw, 58px); letter-spacing: -.045em; line-height: 1.3; }
+.heroScreenshot { margin: 28px auto 0; max-width: 420px; }
+.heroScreenshot img { display: block; width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); }
+.heroScreenshot figcaption { color: var(--muted); font-size: 11px; line-height: 1.8; margin-top: 10px; }
+.tableScroll { overflow-x: auto; margin: 22px 0; border: 1px solid var(--line); border-radius: 12px; }
+.table { width: 100%; min-width: 420px; text-align: left; border-collapse: collapse; font-size: 13px; line-height: 1.9; }
+.table th, .table td { padding: 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.table thead { background: var(--surface-2); }.table th { font-weight: 800; }.table tbody tr:last-child th, .table tbody tr:last-child td { border-bottom: 0; }
+.shot { max-width: 440px; margin: 24px auto; }.shot a { display: block; }.shot img { width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); }.shot figcaption { color: var(--muted); font-size: 11px; line-height: 1.9; margin-top: 10px; }
+.wideShot { max-width: none; }
+@media (max-width: 540px) { .uploadPage .heroTitle { font-size: clamp(28px, 8vw, 42px); } }
