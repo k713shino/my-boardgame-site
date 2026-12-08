@@ -72,6 +72,14 @@ const PHOTOS = [
 
 const TOOLS = [
   {
+    href: "/vrchat/surface-snapper",
+    label: "Surface Snapper",
+    labelJa: "小物吸着・ネイル・リング — Unity エディタ拡張",
+    desc: "アバターの表面に小物を吸着し、ネイルや指輪を指に合わせて配置。位置・向き・大きさを調整し、ボーンの動きに追従させられます。",
+    icon: "💍",
+    status: "Unity 拡張",
+  },
+  {
     href: "/vrchat/upload-checker",
     label: "アップロード前チェック",
     labelJa: "Upload Checker — Unity エディタ拡張",

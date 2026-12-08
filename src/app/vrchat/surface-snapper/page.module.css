@@ -1,0 +1,21 @@
+.snapPage.snapPage {
+  --text: #faf5fa;
+  --muted: #d8cbd9;
+  --surface-0: #28212b;
+  --surface-1: #352d39;
+  --surface-2: #453a49;
+  --line: #756578;
+  --accent: #d8c3dc;
+  --accent-strong: #795b80;
+  --hero-background: linear-gradient(145deg, #5b475f, #403244 65%, #302735);
+  --note-background: #45384a;
+  --button-border: #b99ac2;
+}
+.snapPage .heroTitle { font-size: clamp(40px, 6vw, 68px); letter-spacing: -.035em; line-height: 1.2; }
+.examples { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 28px; }
+.examples figure { overflow: hidden; border-radius: 14px; background: var(--surface-0); border: 1px solid var(--line); }
+.examples img { width: 100%; height: auto; aspect-ratio: 1.24; object-fit: cover; }
+.examples figcaption { padding: 12px; font-size: 12px; line-height: 1.8; font-weight: 800; }
+.shot { margin: 24px auto; }.shot a { display: block; }.shot img { width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); }.shot figcaption { font-size: 11px; line-height: 1.9; color: var(--muted); margin-top: 10px; }
+.window { max-width: 440px; }
+@media (max-width: 540px) { .snapPage .heroTitle { font-size: clamp(36px, 10vw, 52px); }.examples { grid-template-columns: 1fr; } }
