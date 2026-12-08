@@ -6,7 +6,7 @@ import { GuideToc } from "@/components/tool-guide/GuideToc";
 import styles from "@/components/tool-guide/ToolGuide.module.css";
 import local from "./page.module.css";
 
-const VERSION = "v1.0.2";
+const VERSION = "v1.0.3";
 const TITLE = "Surface Snapper | 小物・ネイル・指輪の配置ガイド";
 const DESCRIPTION = "アバターの体の表面に、小物・ネイル・指輪を合わせる Unity エディタ拡張。Surface Snapper の導入、小物吸着、ネイルフィッター、リングフィッターの使い方。";
 export const metadata: Metadata = {
@@ -63,7 +63,7 @@ export default function SurfaceSnapperPage() {
         </Section>
         <Section id="install" label="SETUP" title="導入・開き方">
           <Steps items={[
-            <><code>ShinoTools_SurfaceSnapper_v1.0.2.unitypackage</code> を Unity プロジェクトにインポートします。</>,
+            <><code>ShinoTools_SurfaceSnapper_v1.0.3.unitypackage</code> を Unity プロジェクトにインポートします。</>,
             <><code>Assets/ShinoTools/SurfaceSnapper</code> と共通部品の <code>Assets/ShinoTools/Common</code> が追加されます。</>,
             <><code>Tools → ShinoTools → Surface Snapper</code> から、小物吸着・ネイルフィッター・リングフィッターのいずれかを開きます。</>,
           ]} />
@@ -102,7 +102,7 @@ export default function SurfaceSnapperPage() {
         <Section id="ring" label="MODE 03 / RING FITTER β" title="指輪を、好きな指の節に。">
           <Steps items={[
             <><code>Tools → ShinoTools → Surface Snapper → リングフィッター Ring Fitter (β)</code> を開きます。指輪の右クリックからも開けます。</>,
-            <>アバターとシーンに置いた指輪を指定し、「解析する」を押します。穴の向きと内径を自動で測ります。</>,
+            <>アバターとシーンに置いた指輪を指定し、「解析する」を押します。穴の向きと内径を自動で測ります。v1.0.3 からは、指の断面をメッシュの切り口から測り、中心と太さを求めます。</>,
             <>付けたい指と節（付け根・中節）、節の中の位置を選びます。</>,
             <>「大きさを指の太さに合わせる」で大きさを自動調整し、必要に応じて大きさ・すき間・回転・前後の反転を調整します。</>,
             <>「適用」を押してメッシュを保存し、選んだ節のボーンに追従させます。Ctrl + Z で取り消せます。</>,
@@ -123,12 +123,14 @@ export default function SurfaceSnapperPage() {
             ["ネイルの幅・位置・大きさが合わない", "指の割り当てと「要確認」の表示を確認し、全体の設定と指ごとの微調整を使ってください。自動の大きさ合わせが合わない場合は、「元の大きさを保つ」も試せます。"],
             ["地爪が透けたり、はみ出したりする", "地爪を消すシェイプキーや、爪用に分かれたマテリアルがあるか確認してください。どちらもない場合は非表示にできないため、ネイルで覆う形に調整します。"],
             ["足の爪も透明になった", "地爪と同じマテリアルを使う部分も透明になるためです。透明化の前後で、手以外の爪にも影響がないか確認してください。"],
+            ["指輪が指からずれたり、めり込んだりする", "v1.0.3 に更新して解析し直してください。指のボーンが中心から外れているアバターで位置がずれる不具合を修正し、メッシュの断面から中心と太さを測るようにしました。解析後も、装着先の指・節・すき間・回転を確認してください。"],
             ["Modular Avatar は必要？", "なくても動作します。導入済みの場合は MA Bone Proxy を使い、ない場合はボーンの子に直接配置できます。"],
           ].map(([q, a]) => <details key={q} className={styles.detail}><summary>{q}</summary><div><p>{a}</p></div></details>)}
-          <Note>v1.0.2 のネイルフィッターには「診断情報をコピー」があります。うまく合わない場合は、解析結果と設定をテキストでコピーしてお問い合わせに添えられます。</Note>
+          <Note>v1.0.2 以降のネイルフィッターには「診断情報をコピー」があります。うまく合わない場合は、解析結果と設定をテキストでコピーしてお問い合わせに添えられます。</Note>
         </Section>
         <Section id="updates" label="VERSION NOTES" title="バージョン・更新履歴">
           <p>この説明書は <strong>{VERSION}</strong> の実装・同梱説明書をもとにしています。操作画像は撮影時の例のため、一部の表示が異なる場合があります。</p>
+          <h3>v1.0.3</h3><p>指のボーンが中心から外れているアバターで、指輪がずれたり、めり込んだりする不具合を修正しました。指の断面をメッシュの切り口から測るようにし、中心と太さをより正確に求めるようにしました。</p>
           <h3>v1.0.2</h3><p>English 表示時のシーンビューの指名が日本語のままだった不具合を修正しました。ネイルフィッターに「診断情報をコピー」を追加しました。</p>
           <details className={styles.detail}><summary>これまでの主な更新</summary><div><ul><li><strong>v1.0.1：</strong>親指のリング装着と、一部アバターの地爪の付け根位置を修正。「浮き」を −0.5 mm まで設定可能にし、英語表示を改善しました。</li><li><strong>v1.0.0：</strong>正式版。ShinoTools 共通デザインと、日本語・英語の切り替えに対応しました。</li></ul></div></details>
         </Section>
