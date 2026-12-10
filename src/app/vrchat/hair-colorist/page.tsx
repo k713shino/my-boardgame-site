@@ -6,7 +6,7 @@ import styles from "@/components/tool-guide/ToolGuide.module.css";
 import { GuideToc } from "@/components/tool-guide/GuideToc";
 import { hairColoristTutorials } from "@/data/hairColoristTutorials";
 
-const VERSION = "v0.8.1 β";
+const VERSION = "v0.8.2 β";
 const TITLE = "カラリスト | Hair Colorist 説明書";
 const DESCRIPTION = "髪の色を、3Dで見ながら染める。Unity エディタ拡張「カラリスト」の導入・配色・グラデーション・発光・書き出しの使い方。";
 export const metadata: Metadata = {
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
 const TOC = [
   { title: "はじめる前に", links: [["start", "動作環境"], ["install", "導入・開き方"], ["screen", "画面の見方"]] },
   { title: "色を作る", links: [["tutorial-start", "チュートリアルの始め方"], ["tutorials", "4つの動画"], ["hair", "① 髪を選ぶ"], ["color", "② 色を決める・重ねる"], ["glow", "③ 光る・動く"], ["ears", "④ ケモ耳・しっぽ"], ["export", "⑤ 書き出す"], ["resume-edit", "書き出した髪を続きから編集"]] },
-  { title: "困ったとき・その他", links: [["faq", "確認する順番・よくある質問"], ["updates", "バージョン・更新履歴"], ["contact", "利用条件・お問い合わせ"]] },
+  { title: "困ったとき・その他", links: [["faq", "確認する順番・よくある質問"], ["cleanup", "書き出したファイルの片付け"], ["updates", "バージョン・更新履歴"], ["contact", "利用条件・お問い合わせ"]] },
 ];
 const FLOW = [
   { id: "hair", no: "01", title: "髪を選ぶ", text: "前髪も、横髪も、まとめて。", color: "tone1" },
@@ -76,7 +76,7 @@ export default function HairColoristPage() {
     <section id="tutorials" className={styles.tutorials} aria-labelledby="tutorials-title">
       <p className={styles.eyebrow}>VIDEO TUTORIALS</p>
       <h2 id="tutorials-title">作りたい色から、動画で。</h2>
-      <p>ツール内の4つのチュートリアルに沿って、髪を選ぶところから書き出しまで。1本約1分〜1分半で流れを確認できます。</p>
+      <p>ツール内の4つのチュートリアルに沿って、髪を選ぶところから書き出しまで。1本約1分〜1分半で流れを確認できます。動画は撮影時の画面です。v0.8.2 の「1色から」には、仕上がり方針の選択が追加されています。</p>
       <div className={styles.videoGrid}>{hairColoristTutorials.map((video, index) => {
         const youtubeId = video.youtubeId && /^[A-Za-z0-9_-]{11}$/.test(video.youtubeId) ? video.youtubeId : null;
         return <article className={styles.videoCard} key={video.id}>
@@ -144,7 +144,13 @@ export default function HairColoristPage() {
         </Section>
         <Section id="color" label="STEP 02 / ② 色" title="色の決め方は、3通り。">
           <p>「② 色」でベースの色を決めます。決めた色は、そのままシーンの髪に反映されます。</p>
-          <div className={styles.methods}><div><span>01</span><h3>お手本の髪から</h3><p>なりたい色の髪のオブジェクト・マテリアル・テクスチャを入れ、<strong>「お手本の色にする」</strong>を押します。元の陰影を残したまま自動変換します。</p></div><div><span>02</span><h3>1色から</h3><p>好きな色を1つ選んで<strong>「この色にする」</strong>を押します。影からハイライトまで自動で作ります。</p></div><div><span>03</span><h3>配色提案から</h3><p>2〜4色を選び、場所ごとに<strong>「決める / おまかせ」</strong>を指定。提案を適用したあとも、「いまの配色」で1色ずつ直せます。</p></div></div>
+          <div className={styles.methods}><div><span>01</span><h3>お手本の髪から</h3><p>なりたい色の髪のオブジェクト・マテリアル・テクスチャを入れ、<strong>「お手本の色にする」</strong>を押します。元の陰影を残したまま自動変換します。</p></div><div><span>02</span><h3 id="single-color">1色から</h3><p>好きな色を1つ選び、仕上がり方針を指定して<strong>「この色にする」</strong>を押します。影からハイライトまで自動で作ります。</p></div><div><span>03</span><h3>配色提案から</h3><p>2〜4色を選び、場所ごとに<strong>「決める / おまかせ」</strong>を指定。提案を適用したあとも、「いまの配色」で1色ずつ直せます。</p></div></div>
+          <h3>「1色から」の仕上がりを選ぶ（v0.8.2〜）</h3>
+          <ul className={styles.featureList}>
+            <li><strong>元の髪になじませる</strong><span>元の髪の明るさを活かして染めます。暗い髪は暗めに、明るい髪は明るめに仕上がり、元の髪になじみやすくなります。</span></li>
+            <li><strong>指定した色にする</strong><span>元の髪が暗くても明るくても、髪の大部分を選んだ色そのものに近づけます。影とハイライトは残します。</span></li>
+          </ul>
+          <p>使いたい方針を選んでから「この色にする」を押し、シーンで仕上がりを確認してください。</p>
           <div className={styles.palette}><span className={styles.swatchPink}>根元<br />決める</span><span className={styles.swatchPurple}>中間<br />おまかせ</span><span className={styles.swatchBlue}>毛先<br />決める</span><p>好きな色を決めて、<br /><strong>あとは、おまかせでも。</strong></p></div>
           <Checkpoint>選んだ色がシーンの髪に反映されていることを確認します。ここで仕上がりが決まれば、そのまま <a href="#export">⑤ 書き出し</a>へ進めます。</Checkpoint>
           <h3>同じタブで、色を重ねる</h3><p>「重ねる」からレイヤーを追加します。複数のレイヤーを重ねて仕上げられます。</p>
@@ -181,6 +187,17 @@ export default function HairColoristPage() {
           <p>複製したマテリアルにも元のマテリアルを記録するため、あとから「すべて初期状態に戻す」でマテリアルまで戻せます。2回目以降も、マテリアル名に <code>_HairColor</code> が重なって増えることはありません。</p>
           <Note><strong>v0.8.0 以前に書き出した髪について</strong><p>復元用の記録がないため、以前の設定を完全には戻せません。v0.8.1 では今の見た目を保ったまま編集を始め、画面にお知らせを表示します。v0.8.1 で一度書き出し直せば、次回からはその時点の状態を引き継いで編集できます。</p></Note>
         </Section>
+        <Section id="cleanup" label="NEW IN v0.8.2 / CLEANUP" title="書き出したファイルを、片付ける。">
+          <p>「⑤ 書き出し」の「書き出したファイルの片付け」から、不要になったテクスチャやマテリアルを探せます。発光・動きに使う画像や、前の版で書き出したファイルも対象です。</p>
+          <Steps items={[
+            <>探す範囲を「この髪とケモ耳」または「プロジェクト全体」から選びます。「この髪とケモ耳」を使う場合は、先に髪のオブジェクトを指定します。</>,
+            <>「書き出したファイルを探す」を押し、テクスチャとマテリアルの一覧を確認します。</>,
+            <>片付けたいものだけを選びます。ほかで使っているものは初期状態で選択しません。「使っていないものだけ」や「選択を外す」も使えます。</>,
+            <>「選んだものをゴミ箱に移す」を押し、確認画面に出る使用箇所や影響を確認してから実行します。</>,
+          ]} />
+          <p>シーンで使っているマテリアルは、元のマテリアルに戻してからファイルをゴミ箱に移します。ゴミ箱に移したファイルは、OS のゴミ箱から戻せます。</p>
+          <Note>元のマテリアルが見つからないもの、残すマテリアルが参照している画像、シーンに置いていないプレハブで使うものは、参照が外れる場合があります。確認画面と使用先を見て、残したいファイルの選択を外してください。Ctrl + Z で戻せるのはシーンのマテリアルの差し替えです。ファイルは OS のゴミ箱から復元します。</Note>
+        </Section>
         <Section id="faq" label="HELP" title="困ったときは。">
           <h3>まずは、この順番で確認</h3>
           <Steps items={[
@@ -191,15 +208,25 @@ export default function HairColoristPage() {
           <p className={styles.inlineHelp}>解決しない場合は、下の症状別の案内をご確認ください。<a href="#contact">お問い合わせに添える情報</a>もまとめています。</p>
           <h3>症状別の案内</h3>
           {[
+            ["選んだ色より暗い・明るい色になる", "「1色から」で「元の髪になじませる」を選ぶと、元の髪の明るさを活かします。選んだ色そのものに近づけたい場合は、v0.8.2 以降の「指定した色にする」を選んでから「この色にする」を押してください。影とハイライトは残ります。"],
+            ["髪を移動・拡大縮小したら、毛束を選ぶ位置がずれる", "v0.8.2 で修正しました。クリックするたびに現在の形から位置を読み直すため、髪の位置や大きさを調整したあとも毛束を選べます。以前の版を使っている場合は更新してください。"],
+            ["書き出したファイルを整理したい", "v0.8.2 以降では、⑤ 書き出しの「書き出したファイルの片付け」を使えます。範囲を選んでファイルを探し、選択したものだけを OS のゴミ箱に移せます。確認画面に出る使用先や影響を確認してから実行してください。"],
             ["片側だけ染めたのに、反対側も変わる", "左右の毛束が同じテクスチャ上の位置（UV）を共有していると、別々の色にはできません。共有している毛束は一緒に変わります。"],
             ["元の色・設定に戻したい", "ベースの色は「元の色に戻す」で戻せます。すべてやり直す場合は「すべて初期状態に戻す」を使ってください。v0.8.1 以降で記録を残して書き出した髪は、元のマテリアルまで戻せます。配色提案は「適用前に戻す」で取り消せます。"],
-            ["書き出した髪を選び直すと、毛先などの色が抜ける", "v0.8.0 以前では、書き出した画像を新しい元画像として読み直し、明るさごとに色を割り当て直していたため、部分的な色が失われる場合がありました。v0.8.1 に更新してください。旧版の書き出しには復元用の記録がないため、今の見た目を保ったまま編集を始めます。v0.8.1 で書き出し直すと、次回からは設定を引き継げます。"],
-            ["書き出したら、光や動きがなくなった", "lilToon を使っているか確認し、「マテリアルを複製して差し替える」をオンにして書き出してください。v0.8.1 では PNG に編集用の設定も記録しますが、発光と動きの表示にはマテリアルの設定が必要です。"],
+            ["書き出した髪を選び直すと、毛先などの色が抜ける", "v0.8.0 以前では、書き出した画像を新しい元画像として読み直し、明るさごとに色を割り当て直していたため、部分的な色が失われる場合がありました。v0.8.1 以降に更新してください。旧版の書き出しには復元用の記録がないため、今の見た目を保ったまま編集を始めます。v0.8.1 で書き出し直すと、次回からは設定を引き継げます。"],
+            ["書き出したら、光や動きがなくなった", "lilToon を使っているか確認し、「マテリアルを複製して差し替える」をオンにして書き出してください。v0.8.1 以降では PNG に編集用の設定も記録しますが、発光と動きの表示にはマテリアルの設定が必要です。"],
             ["プレビューと書き出しの色が合わない", "画面に焼き込みに関するお知らせが出ていないか確認してください。UVアニメーションや AudioLink など、一部の設定はテクスチャに焼き込めずマテリアル側に残ります。Poiyomi のロック済みシェーダーは、ロックを解除してから試してください。"],
           ].map(([q, a]) => <details key={q} className={styles.detail}><summary>{q}</summary><div><p>{a}</p></div></details>)}
         </Section>
         <Section id="updates" label="VERSION NOTES" title="バージョン・更新履歴">
           <p>この説明書は、現在の Unity プロジェクトの <strong>{VERSION}</strong> に対応しています。「重ねる」は「② 色」の中にあります。</p>
+          <h3>v0.8.2：色の指定とファイルの片付けを改善</h3>
+          <ul className={styles.featureList}>
+            <li><strong>「1色から」の仕上がりを選択</strong><span>「元の髪になじませる / 指定した色にする」を追加しました。選んだ色そのものに近づけながら、影とハイライトを残せます。</span></li>
+            <li><strong>書き出したファイルの片付け</strong><span>現在の髪とケモ耳、またはプロジェクト全体から書き出したファイルを探し、選んだものだけをゴミ箱に移せるようになりました。発光・動きの画像や旧版のファイルも対象です。</span></li>
+            <li><strong>毛束選択の位置ずれを修正</strong><span>髪を移動・拡大縮小したあとに、シーンでクリックする位置がずれることがある不具合を修正しました。クリックごとに現在の形から位置を読み直します。</span></li>
+          </ul>
+          <p className={styles.inlineHelp}>詳しくは <a href="#single-color">「1色から」</a>と<a href="#cleanup">「書き出したファイルの片付け」</a>をご確認ください。</p>
           <h3>v0.8.1：書き出した髪の再編集を修正</h3>
           <p>書き出した髪を選び直すと毛先などの色が抜け、元の髪のように見えることがある不具合を修正しました。テスターの<strong>りうちゃちゃ様</strong>からのご指摘を受けた対応です。ご報告ありがとうございました。</p>
           <ul className={styles.featureList}>
@@ -211,7 +238,7 @@ export default function HairColoristPage() {
           <details className={styles.detail}><summary>原因と開発時の動作確認</summary><div><p>従来は、書き出した画像を新しい元画像として読み込み、明るさごとに1色を割り当てる色の段階へ置き換えていました。このため、毛先だけ別の色にした髪などでは部分的な色が抜ける場合がありました。</p><p>修正後は、書き出したあとに設定を消して髪を選び直し、元のテクスチャ・設定・選んだ毛束・ケモ耳・マテリアルの差し替え記録が復元されることを確認しました。プレビューも書き出した画像とほぼ同じ見た目になることを確認しています。</p></div></details>
           <p className={styles.inlineHelp}>旧版で書き出した髪の扱いと再編集の手順は、<a href="#resume-edit">「書き出した髪を、続きから編集する」</a>をご確認ください。</p>
           <p>旧版 v0.7.x の紹介画像・操作画面は6タブ構成です。旧版の「③ 重ねる」は現在の「② 色」にまとまり、以降のタブ番号が1つずつ前に移っています。</p>
-          <details className={styles.detail}><summary>これまでの主な更新</summary><div><ul><li><strong>v0.7.1：</strong>2〜4色の配色提案、場所ごとの「決める / おまかせ」、適用後の色の再調整に対応。</li><li><strong>v0.7.0：</strong>タブ形式の操作画面と、光る・動く機能を追加。</li><li><strong>v0.6.0：</strong>ハーフカラー、配色提案、左右の耳の色合わせを追加。</li></ul></div></details>
+          <details className={styles.detail}><summary>これまでの主な更新</summary><div><ul><li><strong>v0.8.0：</strong>4コースのチュートリアルを追加し、「色」と「重ねる」を同じタブにまとめました。</li><li><strong>v0.7.1：</strong>2〜4色の配色提案、場所ごとの「決める / おまかせ」、適用後の色の再調整に対応。</li><li><strong>v0.7.0：</strong>タブ形式の操作画面と、光る・動く機能を追加。</li><li><strong>v0.6.0：</strong>ハーフカラー、配色提案、左右の耳の色合わせを追加。</li></ul></div></details>
         </Section>
         <Section id="contact" label="SUPPORT" title="利用条件・お問い合わせ">
           <p>現在はテスター向けの先行版です。配布された β版はテスターご本人のみご使用ください。再配布・共有はご遠慮ください。</p>
