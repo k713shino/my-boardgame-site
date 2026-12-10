@@ -6,9 +6,9 @@ import { GuideToc } from "@/components/tool-guide/GuideToc";
 import styles from "@/components/tool-guide/ToolGuide.module.css";
 import local from "./page.module.css";
 
-const VERSION = "v1.1.1";
+const VERSION = "v1.2.0";
 const TITLE = "アップロード前チェック | Upload Checker 説明書";
-const DESCRIPTION = "VRChat にアップロードする前に、サイズ・テクスチャメモリ・パフォーマンスランクを Unity で確認。ShinoTools「アップロード前チェック」の導入、目標ランクへの軽量化、AAO・Meshia連携、プレビューの使い方。";
+const DESCRIPTION = "VRChat にアップロードする前に、サイズ・テクスチャメモリ・パフォーマンスランクを Unity で確認。ShinoTools「アップロード前チェック」の導入、目標ランクへの軽量化、マテリアルスロット削減、AAO・Meshia連携の使い方。";
 export const metadata: Metadata = {
   title: TITLE, description: DESCRIPTION,
   alternates: { canonical: "/vrchat/upload-checker" },
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 const TOC = [
   { title: "はじめる前に", links: [["about", "できること・動作環境"], ["install", "導入・開き方"]] },
   { title: "調べる", links: [["quick", "① アバターを選んで調べる"], ["results", "② 結果の読み方"], ["build", "ビルドして正確に調べる"], ["platform", "PC・Quest・iOS の違い"]] },
-  { title: "軽くする・見た目を確かめる", links: [["rank", "目標ランク・削減プラン"], ["merge", "AAOでメッシュ・画像をまとめる"], ["meshia", "Meshiaでポリゴンを減らす"], ["textures", "③ テクスチャ軽量化"], ["mesh", "④ 隠れメッシュの削除"], ["preview", "⑤ 見た目をプレビュー"]] },
+  { title: "軽くする・見た目を確かめる", links: [["rank", "目標ランク・削減プラン"], ["merge", "AAOでメッシュ・画像をまとめる"], ["material-slots", "マテリアルスロットの削減プラン"], ["meshia", "Meshiaでポリゴンを減らす"], ["textures", "③ テクスチャ軽量化"], ["mesh", "④ 隠れメッシュの削除"], ["preview", "⑤ 見た目をプレビュー"]] },
   { title: "困ったとき・その他", links: [["faq", "よくある質問"], ["updates", "バージョン・更新履歴"], ["contact", "利用条件・お問い合わせ"]] },
 ];
 const FLOW = [
@@ -60,7 +60,7 @@ export default function UploadCheckerPage() {
       <div className={styles.flow}>{FLOW.map(([id, no, title, text]) => <a href={`#${id}`} key={id} className={`${styles.flowCard} ${styles.tone1}`}><span>{no}<span aria-hidden="true">↗</span></span><strong>{title}</strong><p>{text}</p></a>)}</div>
       <div className={styles.body}>
         <Section id="about" label="BEFORE YOU START" title="アップロード前に、何が分かる？">
-          <p>VRChat にアップロードしたときのサイズやランクを、Unity 上で確認するツールです。重いテクスチャやメッシュの内訳、前回の確認からの変化も表示します。v1.1.1 では「目標ランク」タブから削減プランを作り、AAO や Meshia と連携した軽量化も設定できます。</p>
+          <p>VRChat にアップロードしたときのサイズやランクを、Unity 上で確認するツールです。重いテクスチャやメッシュの内訳、前回の確認からの変化も表示します。「目標ランク」タブから削減プランを作り、AAO や Meshia と連携した軽量化も設定できます。v1.2.0 では、見た目への影響を段階別に確認できるマテリアルスロットの削減プランも追加されました。</p>
           <div className={styles.safe}><strong>確認だけでも、使えます。</strong><p>「すぐ調べる」はアバターのコピーを使って確認します。「ビルドして調べる」もビルドだけを実行し、VRChat へのアップロードは行いません。</p></div>
           <h3>必要なもの</h3><dl className={styles.specs}><div><dt>Unity</dt><dd>2022.3</dd></div><div><dt>VRChat SDK</dt><dd>SDK3 Avatars 3.5 以降</dd></div><div><dt>NDMF</dt><dd>任意。導入済みなら Modular Avatar・AAO・VRCQuestTools などの処理後の状態を確認できます。</dd></div><div><dt>ビルドによる確認</dt><dd>VRChat SDK のコントロールパネルへのログインが必要です。</dd></div></dl>
           <Note>NDMF がない場合や処理に失敗した場合は、処理前の状態で調べることがあります。画面のお知らせをご確認ください。</Note>
@@ -99,7 +99,7 @@ export default function UploadCheckerPage() {
           <ul className={styles.featureList}><li><strong>現在のビルドターゲットと同じ環境</strong><span>その環境での処理結果を確認できます。</span></li><li><strong>別の環境を「すぐ調べる」</strong><span>その環境用のインポート設定から計算した目安です。VRCQuestTools などのモバイル向け変換は反映されません。</span></li><li><strong>切り替えてビルドして調べる</strong><span>確認後、ビルドターゲットを切り替えてビルドします。切り替えには数分かかることがあります。</span></li></ul>
           <Note>目安の結果と、その環境へ切り替えて処理した結果は異なることがあります。最終確認は対象の環境で行ってください。</Note>
         </Section>
-        <Section id="rank" label="NEW IN v1.1.1 / TARGET RANK" title="目標を決めて、プランを確認。">
+        <Section id="rank" label="TARGET RANK" title="目標を決めて、プランを確認。">
           <p>「目標ランク」タブで Excellent / Good / Medium / Poor を選ぶと、目標に届かない項目を減らすための削減プランを作ります。シーン上のアバターは変更せず、確定した内容をアップロード時だけ反映します。</p>
           <Steps items={[
             <>「調べる環境」で PC・Quest・iOS を選び、「目標ランク」タブで目標を指定します。PC と Quest / iOS は別々の目標・プランを持てます。</>,
@@ -110,20 +110,42 @@ export default function UploadCheckerPage() {
           <h3>プランで減らせるもの</h3>
           <p>PhysBone・PhysBone コライダー・Contact・ライト・パーティクル・Audio Source・Trail Renderer・Line Renderer・Cloth が対象です。PhysBone コライダーは PhysBone から外します。</p>
           <p>オフのもの、小物、通常のもの、髪・スカート・しっぽなど目立つものの順を基本に、名前や減る量から候補を選びます。目標に届いた項目は、それ以上削減しません。AAO の Merge PhysBone など、他のツールが使っているものは削除しません。</p>
-          <Note>アバターを変更して計画が変わると、確定し直す案内が出ます。再確定するまでは、前に確定したプランが使われます。名前による判断も含むため、削除候補は確定前に確認してください。</Note>
+          <Note><strong>v1.1.1 から更新したら、プランを確定し直してください。</strong><p>v1.1.1 で確定したプランは再確定が必要です。また、確定後に PhysBone・コライダー・Contact などを追加・削除・並べ替え・改名すると、別のものを消さないよう、確定済みの削減プランを使わずにアップロードします。Console と「すぐ調べる」に警告が出たら、「目標ランク」で内容を確認し、確定し直してください。</p></Note>
+          <p>削除候補の選択には名前による判断も含みます。残したいものを「守る」に指定し、確定前に対象を確認してください。</p>
           <Checkpoint>テクスチャ・ポリゴン・メッシュ・マテリアル・ボーンなどは、この削除プランだけで減らすものではありません。画面の案内から、テクスチャ軽量化・隠れメッシュの削除・AAO・Meshia を組み合わせます。</Checkpoint>
         </Section>
         <Section id="merge" label="AAO INTEGRATION" title="メッシュと画像を、まとめる。">
           <p>AAO が導入済みなら、「目標ランク」タブでスキンメッシュ数・メッシュ数・マテリアルスロット数が目標に届かないときに「メッシュをまとめる」を使えます。アップロード時だけ AAO の Merge Skinned Mesh を付け、シーン上のアバターは変更しません。</p>
           <ul className={styles.featureList}>
             <li><strong>表示の切り替えを保ってまとめる</strong><span>常時表示のメッシュはまとめ、Exメニューなどで出し入れするものは同じ切り替えのグループごとに統合します。切り替えのアニメーションも引き継ぎます。</span></li>
-            <li><strong>まとめないものは理由を表示</strong><span>顔のメッシュ、Cloth が付いたメッシュ、切り替えが重なっているメッシュなどは統合対象から外します。同じマテリアルを使う部分は1つのスロットにまとめます。</span></li>
+            <li><strong>まとめないものは理由を表示</strong><span>顔のメッシュ、Cloth が付いたメッシュ、切り替えが重なっているメッシュに加え、VRCFury の Toggle・Full Controller・Armature Link などで切り替える・操作するメッシュも統合対象から外します。同じマテリアルを使う部分は1つのスロットにまとめます。</span></li>
             <li><strong>テクスチャをまとめる（アトラス化）</strong><span>AAO の Merge Material を使い、テクスチャごとマテリアルをまとめてスロット数を減らせます。lilToon が対象です。</span></li>
           </ul>
+          <h3>Trace and Optimize の追加を選ぶ</h3>
+          <p>「AAO の Trace and Optimize も使う」で、未追加の場合にアップロード時だけ付けるかを選べます。すでにアバターに付いている場合は、その設定をそのまま使います。</p>
           <h3>アトラス化の2つの方針</h3>
           <p>「見た目が変わらないものだけ」は、同じシェーダーで、テクスチャ以外の設定がすべて同じものをまとめます。「設定が近いものもまとめる」は、描き方が同じなら、影の色や境界などを基準マテリアルに揃えます。揃える設定はマテリアルごとに表示し、「まとめない」も選べます。</p>
+          <p>v1.2.0 では、無効な機能にテクスチャが残っていてもアトラス化できるようになりました。「まとめない」がテクスチャ軽量化と同時に使うと効かなかった不具合も修正しました。</p>
           <p>タイリング・オフセット、同じ面の重ね描画、アニメーションによる値やマテリアルの変化、0〜1の外にある UV などを使うものは、アトラス化の対象から外します。画像が上限サイズに入りきらない場合は、全体を半分にします。</p>
           <Note><strong>「脱がない衣装」を使う場合</strong><p>現在着ている服を常時表示のメッシュと一緒にまとめます。その服は Exメニューで消せなくなります。最初から非表示の小物や下着などの切り替えは使えます。<a href="#mesh">隠れメッシュの削除</a>と共通の設定なので、そちらの説明も確認してください。</p></Note>
+        </Section>
+        <Section id="material-slots" label="NEW IN v1.2.0 / MATERIAL SLOTS" title="見た目への影響を見て、スロットを減らす。">
+          <p>マテリアルスロット数が目標ランクに届かない場合は、「目標ランク」タブの「マテリアルスロットの削減プラン」を確認します。AAO が必要です。見た目への影響が小さい方法から選び、足りない場合だけ次の段階の方法を、減る数が多い順に追加します。</p>
+          <Steps items={[
+            <>まず「すぐ調べる」を実行します。結果がある場合は、AAO などで処理した実際のスロット数をもとにプランを作ります。</>,
+            <>「目標ランク」で、目標のスロット数・現在の数・プラン適用後の見込みと、それぞれの方法の影響を確認します。</>,
+            <>使いたくない方法は「守る」、必ず採用したい方法は「必ず使う」を選びます。</>,
+            <>内容を確認し、「このプランで確定」を押します。メッシュ統合とアトラス化もプランに合わせて設定され、アップロード時だけコピーのマテリアルを調整します。</>,
+            <>「すぐ調べる」とプレビューで、数値と見た目を確認します。必要に応じて「計画を作り直す」で見直してください。</>,
+          ]} />
+          <h3>プランに表示される3段階</h3>
+          <ul className={styles.featureList}>
+            <li><strong>見た目は変わりません</strong><span>メッシュの統合、無効な機能に残っているテクスチャの除去、設定が同じマテリアルのアトラス化を使います。</span></li>
+            <li><strong>少し変わります</strong><span>設定が近いマテリアルのアトラス化や、1倍に近いテクスチャの繰り返しを1倍に揃える方法を使います。</span></li>
+            <li><strong>見た目が変わります</strong><span>FakeShadow など同じ面に重ねて描く追加マテリアルや、布目のノーマルマップなど繰り返しの大きいテクスチャを使う機能を外す場合があります。影や質感の変化を確認してください。</span></li>
+          </ul>
+          <p>元のマテリアルは変更しません。アニメーションで差し替えたり値を変更したりするマテリアル、Modular Avatar など他のツールが参照しているマテリアルは調整しません。</p>
+          <Note>顔のマテリアル、シェーダー・描き方・使用機能が異なるマテリアルはまとめられず、目標に届かない場合もあります。その場合は理由と、「脱がない衣装」にした場合の追加削減数を表示します。この設定で服を消せなくなることがあるため、衣装の切り替えを使うか確認してください。</Note>
         </Section>
         <Section id="meshia" label="MESHIA INTEGRATION" title="ポリゴン数も、目標に合わせる。">
           <p>Meshia Mesh Simplification が導入済みなら、「目標ランク」タブからポリゴン数を減らせます。アバター全体用の機能には Modular Avatar も必要です。</p>
@@ -183,7 +205,10 @@ export default function UploadCheckerPage() {
             ["SDK の表示よりテクスチャメモリが大きい", "衣装の色替えなど、アニメーションで切り替わるマテリアルの画像も数えます。SDK のビルド画面には入らない画像があるため、差が出ることがあります。"],
             ["VRChat のダウンロードサイズと少し違う", "ツールは SDK が実際にアップロードするファイルを測ります。VRChat 側の処理で、アップロード後の表示がわずかに小さくなる場合があります。"],
             ["軽量化したのにランクが変わらない", "総合ランク以外に、各項目のランクを見てください。「目標ランク」タブでは不足する項目と対処を確認できます。テクスチャ軽量化・隠れメッシュの削除・AAO・Meshia の案内を組み合わせてください。"],
-            ["削減プランを作っただけで削除される？", "確定するまでは削除しません。確定後もシーンのアバターは変更せず、アップロード時だけ反映します。アバターを変更して計画が変わった場合は、再確定するまでは前の確定済みプランが使われます。"],
+            ["削減プランを作っただけで削除される？", "確定するまでは削除しません。確定後もシーンのアバターは変更せず、アップロード時だけ反映します。v1.2.0 では、確定後に PhysBone などの構成が変わると、その削減プランを使わず警告を出します。「目標ランク」で確定し直してください。"],
+            ["v1.1.1 で確定したプランを、そのまま使える？", "v1.2.0 では再確定が必要です。「目標ランク」タブで候補を確認し、残したいものを「守る」に指定したうえで確定し直してください。"],
+            ["メッシュがまとめられない・VRCFury で使う部分が残る", "v1.2.0 では、VRCFury の Toggle・Full Controller・Armature Link などで操作するメッシュは保護し、統合しません。顔・Cloth・重複する切り替えなども対象外となり、画面に理由を表示します。"],
+            ["マテリアルスロットが目標まで減らない", "「マテリアルスロットの削減プラン」の理由と、採用する方法を確認してください。顔やシェーダー・描き方・使用機能の異なるものなどはまとめられず、目標に届かない場合もあります。見た目が変わる方法を使う場合は、プレビューで確認してください。"],
             ["服を脱ぐと体に穴が見える・服が消せない", "「脱がない衣装」の設定を確認してください。隠れメッシュ削除では服の下の体も消し、AAO のメッシュ統合では現在着ている服を常時表示としてまとめます。切り替えが必要な衣装では、この設定を見直してください。"],
             ["Meshia の削減結果が目標からずれる", "隠れメッシュの削除や NDMF の処理で数が増減する場合があります。「すぐ調べる」で確認し、「この結果で合わせ直す」を使って補正できます。"],
             ["別の環境を選ぶと、結果が違う", "ビルドターゲットと違う環境の簡易チェックは目安です。対象の環境へ切り替え、ビルドして確認してください。"],
@@ -191,7 +216,16 @@ export default function UploadCheckerPage() {
           ].map(([q, a]) => <details key={q} className={styles.detail}><summary>{q}</summary><div><p>{a}</p></div></details>)}
         </Section>
         <Section id="updates" label="VERSION NOTES" title="バージョン・更新履歴">
-          <p>この説明書は <strong>{VERSION}</strong> の実装・同梱説明書をもとにしています。操作画像には旧版の画面を含みます。v1.1.1 では「目標ランク」タブが追加されています。</p><h3>v1.1.1</h3><ul className={styles.featureList}><li><strong>目標ランクと削減プラン</strong><span>PhysBone・Contact・パーティクルなどの削減候補を作り、確認・確定後にアップロード時だけ反映する機能を追加しました。</span></li><li><strong>Meshia との連携</strong><span>目標ランクに合わせたポリゴン削減、見た目優先の配分、結果を使った合わせ直しに対応しました。</span></li><li><strong>AAO による統合</strong><span>Merge Skinned Mesh でメッシュをまとめ、マテリアルスロットも削減できます。脱がない衣装の設定と、テクスチャのアトラス化にも対応しました。</span></li></ul><p className={styles.inlineHelp}>使い方は <a href="#rank">目標ランク</a>・<a href="#merge">AAO連携</a>・<a href="#meshia">Meshia連携</a>をご確認ください。</p><h3>v1.0.1</h3><ul className={styles.featureList}><li><strong>アニメーションで切り替わる画像も計算</strong><span>テクスチャメモリに、切り替え先のマテリアルの画像を含めるようにしました。</span></li><li><strong>透ける衣装の判定を改善</strong><span>レースなどの細かな透かしを持つ服を「隠す側」と判定しにくくし、lilToon のアルファマスクにも対応しました。</span></li><li><strong>透かしの模様を保護</strong><span>テクスチャ軽量化で、細かな透かしがつぶれる手前で縮小を止めるようにしました。</span></li></ul><p>v1.0.0：初版。</p>
+          <p>この説明書は <strong>{VERSION}</strong> の実装・同梱説明書をもとにしています。操作画像には旧版の画面を含みます。v1.1.1 以降は「目標ランク」タブがあり、v1.2.0 ではマテリアルスロットの削減プランが加わっています。</p>
+          <h3>v1.2.0</h3>
+          <ul className={styles.featureList}>
+            <li><strong>マテリアルスロットの削減プラン</strong><span>見た目への影響が小さい方法から順に選び、目標のスロット数を目指すプランを追加しました。</span></li>
+            <li><strong>確定後の構成変更を検知</strong><span>PhysBone などの構成が変わった場合は確定済みの削減プランを使わず、警告を表示します。v1.1.1 のプランは再確定が必要です。</span></li>
+            <li><strong>VRCFury で操作するメッシュを保護</strong><span>切り替えや操作に使うメッシュを統合対象から外しました。</span></li>
+            <li><strong>AAO・アトラス化の改善</strong><span>Trace and Optimize の追加を選べるようにし、無効な機能のテクスチャが残る場合のアトラス化に対応。「まとめない」とテクスチャ軽量化を併用したときの不具合を修正しました。</span></li>
+          </ul>
+          <p className={styles.inlineHelp}>新しい手順は <a href="#material-slots">マテリアルスロットの削減プラン</a>、更新後の再確定は <a href="#rank">目標ランク</a>をご確認ください。</p>
+          <h3>v1.1.1</h3><ul className={styles.featureList}><li><strong>目標ランクと削減プラン</strong><span>PhysBone・Contact・パーティクルなどの削減候補を作り、確認・確定後にアップロード時だけ反映する機能を追加しました。</span></li><li><strong>Meshia との連携</strong><span>目標ランクに合わせたポリゴン削減、見た目優先の配分、結果を使った合わせ直しに対応しました。</span></li><li><strong>AAO による統合</strong><span>Merge Skinned Mesh でメッシュをまとめ、マテリアルスロットも削減できます。脱がない衣装の設定と、テクスチャのアトラス化にも対応しました。</span></li></ul><p className={styles.inlineHelp}>使い方は <a href="#rank">目標ランク</a>・<a href="#merge">AAO連携</a>・<a href="#meshia">Meshia連携</a>をご確認ください。</p><h3>v1.0.1</h3><ul className={styles.featureList}><li><strong>アニメーションで切り替わる画像も計算</strong><span>テクスチャメモリに、切り替え先のマテリアルの画像を含めるようにしました。</span></li><li><strong>透ける衣装の判定を改善</strong><span>レースなどの細かな透かしを持つ服を「隠す側」と判定しにくくし、lilToon のアルファマスクにも対応しました。</span></li><li><strong>透かしの模様を保護</strong><span>テクスチャ軽量化で、細かな透かしがつぶれる手前で縮小を止めるようにしました。</span></li></ul><p>v1.0.0：初版。</p>
         </Section>
         <Section id="contact" label="SUPPORT" title="利用条件・お問い合わせ">
           <p>本ツールの改変と商用利用は可能です。本ツール本体および改変版の再配布・再販売は禁止します。</p><p>お問い合わせには、Unity・アップロード前チェック・VRChat SDK のバージョン、調べた環境、実行した操作、画面や Console のエラー内容を添えてください。</p><div className={styles.contactLinks}><a href="https://k713shino.booth.pm/" target="_blank" rel="noopener noreferrer">BOOTH で問い合わせる ↗</a><a href="https://x.com/k713shino" target="_blank" rel="noopener noreferrer">X @k713shino ↗</a></div>
