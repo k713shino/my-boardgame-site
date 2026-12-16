@@ -9,3 +9,17 @@
   .route div { width: 100%; }
   .route span { transform: rotate(90deg); }
 }
+
+.shot { max-width: 500px; margin: 22px auto 0; }
+.shot a { display: block; cursor: zoom-in; }
+.shot img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px; }
+.shot figcaption { margin-top: 10px; color: var(--muted); font-size: 13px; line-height: 1.7; }
+.shot strong { display: block; color: var(--text); }
+.pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 0 16px; }
+.pair .shot { width: 100%; }
+.checklist { margin-top: 18px; background: var(--surface-0); padding: 4px 16px; border-radius: 12px; }
+.checklist label { display: flex; gap: 12px; padding: 13px 0; align-items: flex-start; font-size: 14px; line-height: 1.7; cursor: pointer; }
+.checklist label + label { border-top: 1px solid var(--line); }
+.checklist input { flex: none; width: 18px; height: 18px; margin-top: 3px; accent-color: var(--accent); }
+.checklist input:checked + span { color: var(--accent); }
+.guide code { white-space: normal; overflow-wrap: anywhere; color: var(--accent); }
