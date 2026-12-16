@@ -80,6 +80,14 @@ const TOOLS = [
     status: "Unity 拡張",
   },
   {
+    href: "/vrchat/vrc-desk-switch",
+    label: "VRC Desk Switch",
+    labelJa: "マイク・スピーカー・ポーズの切り替え",
+    desc: "VRChat に入ったまま、ショートカットで PC 作業へ。VB-CABLE の導入からマイクの切り替え、アバターの設定まで解説します。",
+    icon: "🎙️",
+    status: "Windows アプリ",
+  },
+  {
     href: "/vrchat/upload-checker",
     label: "アップロード前チェック",
     labelJa: "Upload Checker — Unity エディタ拡張",
