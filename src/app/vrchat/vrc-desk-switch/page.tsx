@@ -7,7 +7,7 @@ import styles from "@/components/tool-guide/ToolGuide.module.css";
 import local from "./page.module.css";
 
 const title = "VRC Desk Switch 説明書";
-const description = "VRChat に入ったまま、VR と PC 作業のマイクを切り替える方法。VB-CABLE のインストール、スピーカーの設定、OSC でのポーズ連動を解説します。";
+const description = "VRChat に入ったまま、VR と PC 作業のマイクを切り替える方法。VB-CABLE のインストール、スピーカーの設定、OSC でのポーズ連動、好きなポーズへの変更方法、音声の遅延対策を解説します。";
 const url = "/vrchat/vrc-desk-switch";
 const icon = "/images/vrchat/vrc-desk-switch.png";
 export const metadata: Metadata = {
@@ -17,8 +17,8 @@ export const metadata: Metadata = {
 
 const toc = [
   { title: "初期設定", links: [["install", "アプリの準備"], ["cable", "VB-CABLE のインストール"], ["mic", "マイクと VRChat の設定"]] },
-  { title: "使い方", links: [["switch", "VR とデスクの切り替え"], ["speaker", "PC でも音を聞く"], ["pose", "「VR外し中」のポーズ"]] },
-  { title: "困ったとき", links: [["check", "初回設定のチェックリスト"], ["faq", "音やポーズのトラブル"], ["default", "VB-CABLE を使わない場合"]] },
+  { title: "使い方", links: [["switch", "VR とデスクの切り替え"], ["speaker", "PC でも音を聞く"], ["pose", "「VR外し中」のポーズ"], ["custom-pose", "好きなポーズに変更する"]] },
+  { title: "困ったとき", links: [["check", "初回設定のチェックリスト"], ["latency", "声や音が遅れるとき"], ["faq", "音やポーズのトラブル"], ["default", "VB-CABLE を使わない場合"]] },
 ];
 
 function Section({ id, label, title, children }: { id: string; label: string; title: string; children: ReactNode }) {
@@ -121,7 +121,7 @@ export default function DeskSwitchGuide() {
           <Shot name="speaker" />
         </Section>
         <Section id="pose" label="OPTION / OSC" title="アバターに「VR外し中」と表示する">
-          <p>マイクだけ使う場合は、この設定を省略できます。連動させると、デスクモード中は頭上に札が出て、正座でノート PC を操作するポーズになります。ポーズ中は頭・手・腰・足のトラッキングと移動が止まります。同期パラメーターを 1 bit 使用します。</p>
+          <p>マイクだけ使う場合は、この設定を省略できます。連動させると、デスクモード中は頭上に札が出て、初期設定では正座でノート PC を操作するポーズになります。ポーズ中は頭・手・腰・足のトラッキングと移動が止まります。同期パラメーターを 1 bit 使用します。</p>
           <Steps items={[
             "Modular Avatar を導入した Unity プロジェクトに ShinoProps_DeskSwitch.unitypackage をインポートします。",
             <span key="prefab">Project で <code>Assets/ShinoProps/DeskSwitch/ShinoProps_DeskSwitch.prefab</code> を探し、Hierarchy のアバター本体の直下にドラッグします。</span>,
@@ -133,6 +133,17 @@ export default function DeskSwitchGuide() {
           <Shot name="osc" />
           <p>アプリを使わずにポーズを試すには、Expressions メニューの「VR外し中」を切り替えます。</p>
         </Section>
+        <Section id="custom-pose" label="OPTION / CUSTOM POSE" title="好きなポーズに変更する">
+          <p>手持ちの AFK ポーズなど、Humanoid 用のアニメーションを使えます。Unity でプレハブを配置した後、次の手順で差し替えます。</p>
+          <Steps items={[
+            <span key="copy">Project で <code>Assets/ShinoProps/DeskSwitch/DeskSwitch_Action.controller</code> を複製し、別の名前を付けます。元のファイルを直接編集すると、パッケージの再インポートで正座に戻ることがあります。</span>,
+            <span key="assign">Hierarchy でアバター直下のプレハブを選び、<strong>MA Merge Animator（Action）</strong> に複製したコントローラーを割り当てます。</span>,
+            <span key="pose">複製したコントローラーを開き、Animator で <code>DeskPose</code> を選択します。Inspector の「Motion」に使いたいアニメーションをドラッグします。</span>,
+            <span key="restore"><code>Restore</code> も選択し、「Motion」に<strong>同じアニメーション</strong>を割り当てます。</span>,
+            "アバターを再アップロードして着替え、Expressions メニューの「VR外し中」をオン・オフして、ポーズと解除時の動きを確認します。",
+          ]} />
+          <aside className={styles.note}>ポーズに小物が合わない場合は、アップロード前にプレハブ内で不要な小物を非アクティブにします。ノート PC は <code>LaptopAnchor</code>、頭上の札は <code>SignAnchor</code> です。</aside>
+        </Section>
         <Section id="check" label="CHECKLIST" title="初回設定のチェックリスト">
           <div className={local.checklist}>
             {[
@@ -141,9 +152,17 @@ export default function DeskSwitchGuide() {
               "VRChat で CABLE Output を選び、両モードで声が届いた",
               "スピーカー連動を使う場合、デスクモードで PC からも音が聞こえた",
               "ポーズ連動を使う場合、OSC を有効にしてプレハブ入りのアバターに着替えた",
-              "ポーズの ON と OFF を送って、正座と解除を確認した（ポーズ連動時）",
+              "ポーズの ON と OFF を送って、設定したポーズと解除を確認した（ポーズ連動時）",
             ].map(item => <label key={item}><input type="checkbox" /><span>{item}</span></label>)}
           </div>
+        </Section>
+        <Section id="latency" label="AUDIO / LATENCY" title="声や音が遅れるとき">
+          <p>アプリは中継用にためる音声の長さを約 30 ミリ秒（0.03 秒）に保つよう自動調整します。実際に声が届くまでには、VRChat や Virtual Desktop、Bluetooth 機器などの遅延も加わります。</p>
+          <Steps items={[
+            "PC 側で Bluetooth 機器を使っている場合は、有線のマイクやヘッドホンに替えて、遅れが変わるか確認します。",
+            <span key="panel">VB-CABLE 経由のマイク音声がまだ遅れる場合は、インストール時に展開したフォルダーから <code>VBCABLE_ControlPanel.exe</code> を開きます。</span>,
+            <span key="latency">「Max Latency」の元の値を控え、少しずつ下げながら声を確認します。音が途切れたら、最後に安定していた値に戻します。</span>,
+          ]} />
         </Section>
         <Section id="faq" label="FAQ" title="困ったとき">
           <h3>CABLE Input が見つからない</h3>
@@ -160,6 +179,10 @@ export default function DeskSwitchGuide() {
           <p>Unity でプレハブを展開し、札は <code>SignAnchor/SignFront</code>、ノート PC は <code>LaptopAnchor/Laptop</code> の位置を調整してから再度アップロードします。</p>
           <h3>ポーズが変わらない</h3>
           <p>Expressions メニューの「VR外し中」を手動で切り替えます。動く場合は OSC の有効化とパラメーター名・ポートを、項目がない場合はプレハブの配置と着用中のアバターを確認します。</p>
+          <p>手動では動き、設定が合っていてもアプリから反応しない場合は、OSC のカスタム設定を控えてから、アクションメニュー →「オプション」→「OSC」→「Reset Config」で設定をリセットし、アバターを着直します。</p>
+          <h3>変更したポーズが正座に戻った</h3>
+          <p className={styles.inlineHelp}><a href="#custom-pose">ポーズの変更手順</a>に沿って、MA Merge Animator（Action）が複製したコントローラーを参照し、DeskPose と Restore の両方に目的のアニメーションが入っているか確認してください。</p>
+          <aside className={styles.note}>解決しない場合は、警告を含むアプリ画面のスクリーンショットと、どの操作で問題が起きたかを添えて、作者の k713shino にお問い合わせください。</aside>
         </Section>
         <Section id="default" label="ALTERNATIVE" title="VB-CABLE を使わない場合">
           <p>「マイクを切り替える」をオンにして「Windows の既定マイク」を選び、VR 用とデスク用のマイクを登録します。VRChat のマイクは「System Default」にします。</p>
