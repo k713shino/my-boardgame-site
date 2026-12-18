@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 478 244" font-family="Segoe UI, sans-serif" font-size="17">
+  <rect width="478" height="244" rx="12" fill="#171b25"/>
+  <text x="20" y="31" fill="#bac7e4">Project    /    Assets   ›   ShinoProps   ›   DeskSwitch</text>
+  <rect x="20" y="48" width="438" height="38" rx="5" fill="#183e44" stroke="#67e8cd" stroke-width="2"/>
+  <text x="32" y="73" fill="#93ffe4">DeskSwitch_Action.controller</text>
+  <text x="48" y="116" fill="#93ffe4">↓    Ctrl + D     /     Rename</text>
+  <rect x="20" y="134" width="438" height="38" rx="5" fill="#183e44" stroke="#67e8cd" stroke-width="2"/>
+  <text x="32" y="159" fill="#93ffe4">MyDesk_Action.controller</text>
+  <rect x="20" y="187" width="438" height="38" rx="5" fill="#363b46" stroke="#505665" stroke-width="1"/>
+  <text x="32" y="212" fill="#e0e4ef">DeskSwitch_FX.controller</text>
+</svg>

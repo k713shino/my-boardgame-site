@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 478 244" font-family="Segoe UI, sans-serif" font-size="17">
+  <rect width="478" height="244" rx="12" fill="#171b25"/>
+  <text x="20" y="32" fill="#bac7e4">Animator</text>
+  <text x="220" y="32" fill="#bac7e4">Inspector</text>
+  <rect x="20" y="51" width="148" height="38" rx="5" fill="#363b46" stroke="#505665" stroke-width="1"/>
+  <text x="32" y="76" fill="#e0e4ef">Idle</text>
+  <rect x="20" y="111" width="148" height="38" rx="5" fill="#183e44" stroke="#67e8cd" stroke-width="2"/>
+  <text x="32" y="136" fill="#93ffe4">DeskPose</text>
+  <rect x="20" y="171" width="148" height="38" rx="5" fill="#363b46" stroke="#505665" stroke-width="1"/>
+  <text x="32" y="196" fill="#e0e4ef">Restore</text>
+  <text x="176" y="136" fill="#93ffe4">→</text>
+  <text x="220" y="77" fill="#93ffe4">DeskPose</text>
+  <text x="220" y="116" fill="#bac7e4">Motion</text>
+  <rect x="220" y="128" width="238" height="38" rx="5" fill="#183e44" stroke="#67e8cd" stroke-width="2"/>
+  <text x="232" y="153" fill="#93ffe4">MyAFK.anim</text>
+  <text x="220" y="203" fill="#bac7e4">↑    MyAFK.anim</text>
+</svg>

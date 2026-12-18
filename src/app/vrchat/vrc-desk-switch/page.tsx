@@ -52,6 +52,17 @@ function Shot({ name }: { name: keyof typeof screenshots }) {
   );
 }
 
+function PoseDiagram({ name, alt }: { name: "copy" | "assign" | "deskpose" | "restore"; alt: string }) {
+  const src = `/images/vrchat/vrc-desk-switch/${name}.svg`;
+  return (
+    <figure className={local.shot}>
+      <a href={src} target="_blank" rel="noopener noreferrer" aria-label={`${alt}（別タブで拡大）`}>
+        <Image src={src} alt={alt} width={478} height={244} unoptimized />
+      </a>
+    </figure>
+  );
+}
+
 export default function DeskSwitchGuide() {
   return <article className={`${styles.page} ${local.guide}`}>
     <GuideToc groups={toc} label="VRC Desk Switch 説明書の目次" />
@@ -135,11 +146,20 @@ export default function DeskSwitchGuide() {
         </Section>
         <Section id="custom-pose" label="OPTION / CUSTOM POSE" title="好きなポーズに変更する">
           <p>手持ちの AFK ポーズなど、Humanoid 用のアニメーションを使えます。Unity でプレハブを配置した後、次の手順で差し替えます。</p>
+          <p>図では複製したコントローラーを <code>MyDesk_Action</code>、使いたいアニメーションを <code>MyAFK.anim</code> としています。図を押すと別タブで拡大できます。</p>
           <Steps items={[
-            <span key="copy">Project で <code>Assets/ShinoProps/DeskSwitch/DeskSwitch_Action.controller</code> を複製し、別の名前を付けます。元のファイルを直接編集すると、パッケージの再インポートで正座に戻ることがあります。</span>,
-            <span key="assign">Hierarchy でアバター直下のプレハブを選び、<strong>MA Merge Animator（Action）</strong> に複製したコントローラーを割り当てます。</span>,
-            <span key="pose">複製したコントローラーを開き、Animator で <code>DeskPose</code> を選択します。Inspector の「Motion」に使いたいアニメーションをドラッグします。</span>,
-            <span key="restore"><code>Restore</code> も選択し、「Motion」に<strong>同じアニメーション</strong>を割り当てます。</span>,
+            <div key="copy">Project で <code>Assets/ShinoProps/DeskSwitch/DeskSwitch_Action.controller</code> を選び、Ctrl + D で複製して別の名前を付けます。元のファイルを直接編集すると、パッケージの再インポートで正座に戻ることがあります。
+              <PoseDiagram name="copy" alt="DeskSwitch_Action を Ctrl + D で複製し、MyDesk_Action に改名" />
+            </div>,
+            <div key="assign">Hierarchy でアバター直下のプレハブを選び、Inspector の「MA Merge Animator」で <strong>Layer Type が Action</strong> の項目を探します。Animator 欄に複製をドラッグし、FX 側はそのままにします。
+              <PoseDiagram name="assign" alt="MA Merge Animator の Layer Type が Action の欄に複製を指定。FX はそのまま" />
+            </div>,
+            <div key="pose">複製したコントローラーをダブルクリックし、Animator の「ShinoDeskSwitch Pose」レイヤーで <code>DeskPose</code> を選択します。Inspector の「Motion」に使いたいアニメーションをドラッグします。
+              <PoseDiagram name="deskpose" alt="DeskPose を選び、Motion に MyAFK.anim を設定" />
+            </div>,
+            <div key="restore"><code>Restore</code> も選択し、「Motion」に<strong>同じアニメーション</strong>を割り当てます。
+              <PoseDiagram name="restore" alt="Restore の Motion にも同じ MyAFK.anim を設定" />
+            </div>,
             "アバターを再アップロードして着替え、Expressions メニューの「VR外し中」をオン・オフして、ポーズと解除時の動きを確認します。",
           ]} />
           <aside className={styles.note}>ポーズに小物が合わない場合は、アップロード前にプレハブ内で不要な小物を非アクティブにします。ノート PC は <code>LaptopAnchor</code>、頭上の札は <code>SignAnchor</code> です。</aside>
