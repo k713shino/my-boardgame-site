@@ -101,7 +101,7 @@ const TOOLS = [
     labelJa: "Hair Colorist — Unity エディタ拡張",
     desc: "3D の髪を見ながら、その場でカラーリング。グラデーション・ハーフ・メッシュから、光って流れる髪まで、Unity の中で仕上げられます。",
     icon: "🎨",
-    status: "β版",
+    status: "正式版 v1.0.0",
   },
   {
     href: "/vrchat/vrc-memory-album",
@@ -122,6 +122,11 @@ const WORLDS: { name: string; author: string; comment: string; url: string }[] =
 const EVENTS: { name: string; schedule: string; comment: string; url: string }[] = [];
 
 const NEWS = [
+  {
+    date: "2026-12-18",
+    title: "カラリスト正式版 v1.0.0 の説明書を更新しました",
+    body: "グラデーション、メッシュ、ハーフカラー、光る・流れる髪の作り方を、4本の新しい動画で紹介します。",
+  },
   {
     date: "2026-10-19",
     title: "VRC Memory Album を BOOTH で公開しました",

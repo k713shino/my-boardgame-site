@@ -1,13 +1,26 @@
-/** YouTube アップロード後、各動画の11文字のIDを設定します。 */
-export const hairColoristTutorials: {
-  id: string;
-  title: string;
-  description: string;
-  youtubeId: string | null;
-  duration: string;
-}[] = [
-  { id: "gradation", title: "グラデーション", description: "ミルクティーの髪にピンクの毛先グラデーションを作り、書き出すまでを紹介します。", youtubeId: "wtsRzVqGAsw", duration: "約1分" },
-  { id: "mesh", title: "メッシュ", description: "ネイビーの髪にアイスブルーのメッシュを入れ、書き出すまでを紹介します。", youtubeId: "3ndJD5kI66M", duration: "約1分" },
-  { id: "half", title: "ハーフカラー", description: "ピンクとブラックのハーフカラーを作り、書き出すまでを紹介します。", youtubeId: "FjTfO-FPAnI", duration: "約1分" },
-  { id: "flow", title: "光る・流れる", description: "パープルの髪に根元から毛先へ流れる光を加え、書き出すまでを紹介します。", youtubeId: "adiDb00qkAc", duration: "約1分" },
+export const hairColoristTutorials = [
+  {
+    id: "gradation",
+    title: "グラデーション",
+    description: "毛先に向かって色を変える",
+    youtubeId: "l10bWCs2T_w",
+  },
+  {
+    id: "mesh",
+    title: "メッシュ",
+    description: "選んだ毛束だけに色を入れる",
+    youtubeId: "qzSjtxN6Ono",
+  },
+  {
+    id: "half",
+    title: "ハーフカラー",
+    description: "左右で別の色に、ケモ耳も左右それぞれ",
+    youtubeId: "H-xEyqI_u4g",
+  },
+  {
+    id: "flow",
+    title: "光る・流れる髪",
+    description: "根元から毛先へ光が流れる（lilToon）",
+    youtubeId: "r9pGMgFMuVM",
+  },
 ];
