@@ -22,7 +22,7 @@ export const metadata: Metadata = {
 
 const TOC = [
   { title: "はじめる前に", links: [["start", "動作環境"], ["install", "導入・開き方"], ["screen", "画面の見方"]] },
-  { title: "色を作る", links: [["tutorial-start", "チュートリアルの始め方"], ["tutorials", "4つの動画"], ["hair", "① 髪を選ぶ"], ["color", "② 色を決める・重ねる"], ["glow", "③ 光る・動く"], ["ears", "④ ケモ耳・しっぽ"], ["export", "⑤ 書き出す"], ["resume-edit", "書き出した髪を続きから編集"]] },
+  { title: "色を作る", links: [["tutorial-start", "チュートリアルの始め方"], ["tutorials", "4つの動画"], ["hair", "① 髪を選ぶ"], ["color", "② 色を決める・重ねる"], ["eyebrows", "応用：眉毛を染める"], ["glow", "③ 光る・動く"], ["ears", "④ ケモ耳・しっぽ"], ["export", "⑤ 書き出す"], ["resume-edit", "書き出した髪を続きから編集"]] },
   { title: "困ったとき・その他", links: [["faq", "確認する順番・よくある質問"], ["cleanup", "書き出したファイルの片付け"], ["updates", "バージョン・更新履歴"], ["contact", "利用条件・お問い合わせ"]] },
 ];
 const FLOW = [
@@ -164,6 +164,15 @@ export default function HairColoristPage() {
           <ul className={styles.featureList}><li><strong>グラデーション</strong><span>「毛束ごと」で根元から毛先へ。「髪全体の高さ」で上から下へ。</span></li><li><strong>メッシュ</strong><span>「シーンで毛束を選ぶ」を押し、シーンで毛束をクリック。再クリックで解除、Esc で選択を終了します。</span></li><li><strong>ハーフカラー</strong><span>「＋ ハーフ」で片側だけ別の色に。左右・境目の位置・ぼかしを調整できます。左右はアバター本人から見た向きです。</span></li><li><strong>ブリーチ</strong><span>選んだ範囲を脱色して明るくし、色を乗せられます。</span></li></ul>
           <Shot name="half" alt="ピンクとグリーンに左右を染め分けた髪の背面" caption="ハーフカラーの作例。シーンで後ろ姿も確認しながら調整できます。" />
           <details className={styles.detail}><summary>色の段階・明るさを細かく調整する</summary><div><p>「細かく調整（色の段階・明るさ・色合い）」を開きます。色の段階は左が影、右がハイライト。最大8個のストップで色と位置を指定できます。</p><p>色相・彩度・明るさ・コントラスト・ガンマも調整できます。自動変換で好みの色にならない場合は、ここで仕上げてください。</p></div></details>
+        </Section>
+        <Section id="eyebrows" label="応用テクニック" title="眉毛も、髪とおそろいに。">
+          <p>「＋ メッシュ」を使うと、眉毛も染められます。髪色に合わせると、顔まわりに統一感が出ます。</p>
+          <Steps items={[
+            <>Unity のヒエラルキーで、アバターの<strong>「顔」</strong>を選びます。</>,
+            <>カラリストの<strong>「② 色」</strong>で<strong>「＋ メッシュ」</strong>を押し、シーン上で眉毛をクリックします。</>,
+            <>好きな色を選びます。髪と眉を見比べながら、色味を調整してみてください。</>,
+          ]} />
+          <Note>この使い方を発見してくれた、あさひさん（<a href="https://x.com/4sahi_gg" target="_blank" rel="noopener noreferrer">@4sahi_gg</a>）、ありがとうございます！</Note>
         </Section>
         <Section id="glow" label="STEP 03 / ③ 光る・動く" title="色に、動きを。">
           <p>lilToon の発光を使って、髪に最大2つの効果を追加できます。シーンで動きを確かめながら調整します。</p>
