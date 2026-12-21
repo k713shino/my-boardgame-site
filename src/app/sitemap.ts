@@ -12,6 +12,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const staticPages: MetadataRoute.Sitemap = [
     {
+      url: `${BASE_URL}/vrchat/baby-bottle-penlight`,
+      changeFrequency: "monthly",
+      priority: 0.6,
+    },
+    {
       url: `${BASE_URL}/vrchat/surface-snapper`,
       changeFrequency: "monthly",
       priority: 0.6,

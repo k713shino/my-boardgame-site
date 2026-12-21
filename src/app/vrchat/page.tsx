@@ -72,6 +72,14 @@ const PHOTOS = [
 
 const TOOLS = [
   {
+    href: "/vrchat/baby-bottle-penlight",
+    label: "哺乳瓶型ペンライト",
+    labelJa: "ShinoProps — アバター版・ワールド版",
+    desc: "12色から推し色を選んで、振ると空中にメッセージが浮かびます。ワールド版ではタブレットでみんなの色を一斉に変更できます。",
+    icon: "🍼",
+    status: "ギミック",
+  },
+  {
     href: "/vrchat/surface-snapper",
     label: "Surface Snapper",
     labelJa: "小物吸着・ネイル・リング — Unity エディタ拡張",
@@ -328,7 +336,7 @@ export default function VRChatHubPage() {
       </section>
 
       <section className="space-y-3">
-        <SectionTitle sub="tools">自作ツール</SectionTitle>
+        <SectionTitle sub="tools">自作ツール・ギミック</SectionTitle>
         <div className="grid gap-3 sm:grid-cols-2">
           {TOOLS.map(({ href, label, labelJa, desc, icon, status }) => (
             <Link
