@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { manuals } from "./manuals";
 
 export const metadata: Metadata = {
   title: "VRChat",
@@ -70,17 +71,39 @@ const PHOTOS = [
   { src: "/images/vrchat/photo-3.jpg", alt: "VRChat で撮った写真 3" },
 ];
 
+const categories = {
+  unity: "Unity拡張",
+  props: "Props",
+  desktop: "デスクトップアプリ",
+};
+
 const TOOLS = [
+  ...manuals.map((manual) => ({
+    ...manual,
+    href: `/vrchat/${manual.slug}`,
+    category: "category" in manual ? manual.category : manual.status === "Unity 拡張" ? "unity" : "desktop",
+  })),
+  {
+    href: "/vrchat/message-uchiwa",
+    category: "props",
+    label: "応援うちわセット",
+    labelJa: "ShinoProps — アバター版・ワールド版 v1.0.0",
+    desc: "表と裏に好きな文字や画像を入れて、あおぐと推しの名前が飛び出すうちわに。ワールドには最大20本を並べられます。",
+    icon: "🪭",
+    status: "PC専用",
+  },
   {
     href: "/vrchat/baby-bottle-penlight",
+    category: "props",
     label: "哺乳瓶型ペンライト",
-    labelJa: "ShinoProps — アバター版・ワールド版",
+    labelJa: "ShinoProps — アバター版 v1.3.2・ワールド版 v1.2.1",
     desc: "12色から推し色を選んで、振ると空中にメッセージが浮かびます。ワールド版ではタブレットでみんなの色を一斉に変更できます。",
     icon: "🍼",
-    status: "ギミック",
+    status: "PC専用",
   },
   {
     href: "/vrchat/surface-snapper",
+    category: "unity",
     label: "Surface Snapper",
     labelJa: "小物吸着・ネイル・リング — Unity エディタ拡張",
     desc: "アバターの表面に小物を吸着し、ネイルや指輪を指に合わせて配置。位置・向き・大きさを調整し、ボーンの動きに追従させられます。",
@@ -89,6 +112,7 @@ const TOOLS = [
   },
   {
     href: "/vrchat/vrc-desk-switch",
+    category: "desktop",
     label: "VRC Desk Switch",
     labelJa: "マイク・スピーカー・ポーズの切り替え",
     desc: "VRChat に入ったまま、ショートカットで PC 作業へ。VB-CABLE の導入からマイクの切り替え、アバターの設定まで解説します。",
@@ -97,6 +121,7 @@ const TOOLS = [
   },
   {
     href: "/vrchat/upload-checker",
+    category: "unity",
     label: "アップロード前チェック",
     labelJa: "Upload Checker — Unity エディタ拡張",
     desc: "VRChat アバターのサイズ・テクスチャメモリ・ランクを Unity で確認。テクスチャ軽量化や隠れメッシュの削除、処理後の見た目のプレビューもできます。",
@@ -105,6 +130,7 @@ const TOOLS = [
   },
   {
     href: "/vrchat/hair-colorist",
+    category: "unity",
     label: "カラリスト",
     labelJa: "Hair Colorist — Unity エディタ拡張",
     desc: "3D の髪を見ながら、その場でカラーリング。グラデーション・ハーフ・メッシュから、光って流れる髪まで、Unity の中で仕上げられます。",
@@ -113,6 +139,7 @@ const TOOLS = [
   },
   {
     href: "/vrchat/vrc-memory-album",
+    category: "desktop",
     label: "VRC Memory Album",
     labelJa: "思い出アルバム",
     desc: "VRChat で撮った写真を「いつ・どのワールドで・誰といた時か」で自動整理し、X 用の投稿文をワンクリックで作る Windows アプリ。",
@@ -120,6 +147,10 @@ const TOOLS = [
     status: "無料",
   },
 ];
+
+const toolGroups = Object.entries(categories).map(([id, title]) => ({
+  id, title, tools: TOOLS.filter((tool) => tool.category === id),
+}));
 
 // 追加すると「Favorite Worlds」セクションが表示されます
 // 例: { name: "ワールド名", author: "制作者名", comment: "ひとこと", url: "https://vrchat.com/home/world/wrld_..." }
@@ -335,32 +366,47 @@ export default function VRChatHubPage() {
         </div>
       </section>
 
-      <section className="space-y-3">
+      <section id="tools" className="scroll-mt-6 space-y-3">
         <SectionTitle sub="tools">自作ツール・ギミック</SectionTitle>
-        <div className="grid gap-3 sm:grid-cols-2">
-          {TOOLS.map(({ href, label, labelJa, desc, icon, status }) => (
-            <Link
-              key={href}
-              href={href}
-              className="group surface-card flex flex-col gap-2 rounded-2xl border border-transparent p-5 transition hover:-translate-y-0.5 hover:border-slate-300/60 dark:hover:border-slate-600/60"
-            >
-              <div className="flex items-center gap-2">
-                <span className="text-xl">{icon}</span>
-                <span className="text-sm font-bold text-(--fg-body)">{label}</span>
-                {status && (
-                  <span className="ml-auto rounded-full bg-cyan-500/15 px-2 py-0.5 text-[0.6rem] font-semibold text-cyan-600 dark:text-cyan-400">
-                    {status}
-                  </span>
-                )}
-              </div>
-              <p className="text-[0.65rem] font-medium text-muted">{labelJa}</p>
-              <p className="text-xs text-muted leading-relaxed">{desc}</p>
-              <p className="text-[0.65rem] font-semibold text-cyan-600 dark:text-cyan-400">
-                説明書を読む →
-              </p>
-            </Link>
+        <nav aria-label="ツールの種類" className="flex flex-wrap gap-2">
+          {toolGroups.map(({ id, title, tools }) => (
+            <a key={id} href={`#tools-${id}`} className="surface-card rounded-full px-3 py-2 text-xs font-semibold hover:underline">
+              {title} <span className="text-muted ml-1">{tools.length}</span>
+            </a>
           ))}
-        </div>
+        </nav>
+        {toolGroups.map(({ id, title, tools }) => (
+          <section key={id} id={`tools-${id}`} className="scroll-mt-6 space-y-3 pt-4">
+            <h3 className="flex items-center gap-3 text-base font-bold">
+              {title}
+              <span className="h-px flex-1 bg-(--surface-border)" />
+            </h3>
+            <div className="grid gap-3 sm:grid-cols-2 sm:[&>:only-child]:col-span-2">
+              {tools.map(({ href, label, labelJa, desc, icon, status }) => (
+                <Link
+                  key={href}
+                  href={href}
+                  className="group surface-card flex flex-col gap-2 rounded-2xl border border-transparent p-5 transition hover:-translate-y-0.5 hover:border-slate-300/60 dark:hover:border-slate-600/60"
+                >
+                  <div className="flex items-center gap-2">
+                    <span className="text-xl">{icon}</span>
+                    <span className="text-sm font-bold text-(--fg-body)">{label}</span>
+                    {status && (
+                      <span className="ml-auto rounded-full bg-cyan-500/15 px-2 py-0.5 text-[0.6rem] font-semibold text-cyan-600 dark:text-cyan-400">
+                        {status}
+                      </span>
+                    )}
+                  </div>
+                  <p className="text-[0.65rem] font-medium text-muted">{labelJa}</p>
+                  <p className="text-xs text-muted leading-relaxed">{desc}</p>
+                  <p className="mt-auto text-[0.65rem] font-semibold text-cyan-600 dark:text-cyan-400">
+                    説明書を読む →
+                  </p>
+                </Link>
+              ))}
+            </div>
+          </section>
+        ))}
       </section>
 
       {WORLDS.length > 0 && (

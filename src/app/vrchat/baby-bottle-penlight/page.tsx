@@ -53,7 +53,9 @@ export default function PenlightPage() {
         </div>
       </section>
       <section id="avatar" className="scroll-mt-24 space-y-5 border-t pt-8">
-        <h2>アバター版　<small>v1.3.0</small></h2>
+        <h2>アバター版　<small>v1.3.2</small></h2>
+        <p>v1.3.2 では、メニュー名が「Menu」と表示される問題と、ボトルの中でゆらぐ光が消える問題を修正しました。</p>
+        <p>PC版 VRChat 専用です。Quest（Android）・iOS には対応していません。</p>
         <p>VRChat SDK3 Avatars 3.7.0以上、Modular Avatar 1.12以上、lilToon 1.8以上を用意します。</p>
         <ol>
           <li>アバター版の unitypackage を Unity にインポートし、Hierarchy でアバターを選びます。</li>
@@ -73,7 +75,12 @@ export default function PenlightPage() {
         </div>
       </section>
       <section id="world" className="scroll-mt-24 space-y-5 border-t pt-8">
-        <h2>ワールド版　<small>v1.2.0</small></h2>
+        <h2>ワールド版　<small>v1.2.1</small></h2>
+        <p>PC向けのワールド用です。v1.2.1 では利用規約にワールドでの利用について追記し、対応環境の表記を見直しました。</p>
+        <div className="surface-card rounded-2xl p-5">
+          <h3>以前のバージョンから更新する場合</h3>
+          <p>新版をインポートしたら、シーン内の既存セットを選びます。設置ウィンドウで設定を確認し、「選択中のセットを、この設定で作り直す」を押してください。</p>
+        </div>
         <p>VRChat SDK3 Worlds 3.7.0以上（UdonSharp 入り）と lilToon 1.5以上を用意します。</p>
         <div className="grid gap-4 sm:grid-cols-2">
           <Photo src={stand} alt="ひな壇に並べたペンライトと操作用タブレット" />
@@ -89,12 +96,14 @@ export default function PenlightPage() {
           <div className="space-y-4">
             <h3>会場の色を一斉に変える</h3>
             <p>タブレット右上の「みんな」を選んで、曲に合わせて色をタップ。ワールド内のペンライトが一斉に同じ色に変わります。</p>
-            <p>自分だけ変えたいときは「じぶん」に切り替えます。最後に持った1本が対象です。</p>
+            <p>「じぶん」は最後に持った1本が対象です。まだ持っていない場合は一番近い1本を操作します。</p>
+            <p>「みんなの操作はロック中」と表示された場合は、設置時の操作権限とインスタンスマスターの設定を確認してください。</p>
           </div>
         </div>
       </section>
       <footer className="flex flex-wrap justify-between gap-4 border-t pt-6 underline underline-offset-4">
-        <Link href="/vrchat">← VRChat に戻る</Link>
+        <Link href="/vrchat#tools-props">← Props 一覧</Link>
+        <Link href="/vrchat/message-uchiwa">応援うちわセットの使い方 →</Link>
         <a href="https://k713shino.booth.pm/">BOOTH で問い合わせる ↗</a>
       </footer>
     </article>
