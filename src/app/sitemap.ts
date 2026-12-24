@@ -1,7 +1,6 @@
 import type { MetadataRoute } from "next";
 import { getAllPosts, getAllGames, getAllPlays } from "@/lib/content";
 import { fetchAllGVGames } from "@/lib/gamevault";
-import { manuals } from "./vrchat/manuals";
 
 const BASE_URL = "https://my-boardgame-site.vercel.app";
 
@@ -12,41 +11,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const gvGames = await fetchAllGVGames();
 
   const staticPages: MetadataRoute.Sitemap = [
-    ...manuals.map(({ slug }) => ({
-      url: `${BASE_URL}/vrchat/${slug}`,
-      changeFrequency: "monthly" as const,
-      priority: 0.6,
-    })),
-    {
-      url: `${BASE_URL}/vrchat/message-uchiwa`,
-      changeFrequency: "monthly",
-      priority: 0.6,
-    },
-    {
-      url: `${BASE_URL}/vrchat/baby-bottle-penlight`,
-      changeFrequency: "monthly",
-      priority: 0.6,
-    },
-    {
-      url: `${BASE_URL}/vrchat/surface-snapper`,
-      changeFrequency: "monthly",
-      priority: 0.6,
-    },
-    {
-      url: `${BASE_URL}/vrchat/vrc-desk-switch`,
-      changeFrequency: "monthly",
-      priority: 0.6,
-    },
-    {
-      url: `${BASE_URL}/vrchat/upload-checker`,
-      changeFrequency: "monthly",
-      priority: 0.6,
-    },
-    {
-      url: `${BASE_URL}/vrchat/hair-colorist`,
-      changeFrequency: "monthly",
-      priority: 0.6,
-    },
     {
       url: BASE_URL,
       lastModified: new Date(),
@@ -76,18 +40,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: new Date(),
       changeFrequency: "weekly",
       priority: 0.7,
-    },
-    {
-      url: `${BASE_URL}/vrchat`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.6,
-    },
-    {
-      url: `${BASE_URL}/vrchat/vrc-memory-album`,
-      lastModified: new Date(),
-      changeFrequency: "monthly",
-      priority: 0.6,
     },
   ];
 

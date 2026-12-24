@@ -18,7 +18,7 @@ const NAV_LINKS: NavLink[] = [
   { href: "/events", label: "Events" },
   { href: "/survey", label: "Survey" },
   { href: "/wh40k", label: "WH40K" },
-  { href: "/vrchat", label: "VRChat" },
+  { href: "https://shino-studio.vercel.app/profile", label: "VRChat" },
 ];
 
 export function SiteHeader() {

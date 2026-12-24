@@ -6,6 +6,20 @@ const withMDX = createMDX({
 });
 
 const nextConfig: NextConfig = {
+  async redirects() {
+    return [
+      {
+        source: '/vrchat',
+        destination: 'https://shino-studio.vercel.app/profile',
+        permanent: true,
+      },
+      {
+        source: '/vrchat/:path+',
+        destination: 'https://shino-studio.vercel.app/:path+',
+        permanent: true,
+      },
+    ];
+  },
   images: {
     remotePatterns: [
       {
