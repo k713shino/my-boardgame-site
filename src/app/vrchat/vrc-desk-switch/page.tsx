@@ -5,6 +5,7 @@ import Link from "next/link";
 import { GuideToc } from "@/components/tool-guide/GuideToc";
 import styles from "@/components/tool-guide/ToolGuide.module.css";
 import local from "./page.module.css";
+import { deskSwitchVersion } from "./version";
 
 const title = "VRC Desk Switch 説明書";
 const description = "VRChat に入ったまま、VR と PC 作業のマイクを切り替える方法。VB-CABLE のインストール、スピーカーの設定、OSC でのポーズ連動、好きなポーズへの変更方法、音声の遅延対策を解説します。";
@@ -70,7 +71,7 @@ export default function DeskSwitchGuide() {
       <div className={styles.breadcrumb}><Link href="/vrchat">VRChat</Link><span>/</span>VRC Desk Switch</div>
       <header className={styles.hero}>
         <div className={styles.heroTop}><Image src={icon} alt="" width={42} height={42} />Windows アプリ for VRChat</div>
-        <p className={styles.edition}>USER GUIDE <span>v0.1.0</span></p>
+        <p className={styles.edition}>USER GUIDE <span>v{deskSwitchVersion}</span></p>
         <h1>VRC Desk Switch</h1>
         <p className={styles.tagline}>VR を外しても、<br /><mark>会話はそのまま。</mark></p>
         <p className={styles.heroLead}>Ctrl + Alt + D で、ヘッドセットから PC のマイクへ。<br />設定すれば、PC での音声再生と「VR外し中」のポーズも一緒に切り替わります。</p>
@@ -78,7 +79,11 @@ export default function DeskSwitchGuide() {
       </header>
       <div className={styles.body}>
         <Section id="install" label="01 / SETUP" title="アプリを準備する">
-          <p>Windows（x64）で配布ファイルの「VRC Desk Switch_0.1.0_x64-setup.exe」を実行し、画面に沿ってインストールします。VR ヘッドセット（HMD）と PC 用マイクを用意してください。</p>
+          <aside className={styles.note}>
+            <strong>旧版から更新する場合</strong>
+            <p>v0.1.2 では、起動時に設定画面が開く前にアプリが終了する不具合を修正しました。旧版が起動中なら、タスクトレイのアイコンを右クリックして「終了」を選んでからインストールしてください。</p>
+          </aside>
+          <p>Windows（x64）で配布ファイルの「<span className="break-all">VRC Desk Switch_{deskSwitchVersion}_x64-setup.exe</span>」を実行し、画面に沿ってインストールします。VR ヘッドセット（HMD）と PC 用マイクを用意してください。</p>
           <p>スタートメニューから「VRC Desk Switch」を起動すると設定画面が開きます。設定は変更するたびに自動保存されます。</p>
           <div className={local.pair}><Shot name="vr" /><Shot name="desk" /></div>
           <h3>マイクを切り替えるしくみ</h3>
@@ -185,6 +190,8 @@ export default function DeskSwitchGuide() {
           ]} />
         </Section>
         <Section id="faq" label="FAQ" title="困ったとき">
+          <h3>設定画面を閉じたあと、もう一度開きたい</h3>
+          <p>× で閉じてもマイクの中継やショートカットは使えます。スタートメニューからもう一度起動すると、常駐中のアプリの設定画面が開きます。</p>
           <h3>CABLE Input が見つからない</h3>
           <p>ドライバーの導入後に PC を再起動し、アプリを開き直します。Windows のサウンド設定で出力の一覧にも表示されない場合は、ZIP を展開して管理者として実行したか確認してください。</p>
           <h3>HMD のマイクが一覧にない</h3>
@@ -194,7 +201,7 @@ export default function DeskSwitchGuide() {
           <h3>デスクで音が聞こえない・音が二重になる</h3>
           <p>VRChat で音を鳴らし、スピーカー欄の緑のバーを確認します。動かなければ VR 側の機器を VRChat の出力先に合わせます。動く場合は PC 側の出力先を確認します。同じ機器を両方に指定すると音がループするので、別の機器を選んでください。</p>
           <h3>ショートカットが効かない</h3>
-          <p>「ショートカットを登録できません」と出たら、ほかのアプリと重ならないキーの組み合わせに変更します。</p>
+          <p>新しいショートカットを登録できなかった場合は、元のキーに戻ります。設定画面で現在のキーを確認し、ほかのアプリと重ならない組み合わせを選び直してください。</p>
           <h3>札やノート PC の位置がずれる</h3>
           <p>Unity でプレハブを展開し、札は <code>SignAnchor/SignFront</code>、ノート PC は <code>LaptopAnchor/Laptop</code> の位置を調整してから再度アップロードします。</p>
           <h3>ポーズが変わらない</h3>

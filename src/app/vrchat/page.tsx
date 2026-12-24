@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { manuals } from "./manuals";
+import { deskSwitchVersion } from "./vrc-desk-switch/version";
 
 export const metadata: Metadata = {
   title: "VRChat",
@@ -114,7 +115,7 @@ const TOOLS = [
     href: "/vrchat/vrc-desk-switch",
     category: "desktop",
     label: "VRC Desk Switch",
-    labelJa: "マイク・スピーカー・ポーズの切り替え",
+    labelJa: `マイク・スピーカー・ポーズの切り替え｜v${deskSwitchVersion}`,
     desc: "VRChat に入ったまま、ショートカットで PC 作業へ。VB-CABLE の導入からマイクの切り替え、アバターの設定まで解説します。",
     icon: "🎙️",
     status: "Windows アプリ",
